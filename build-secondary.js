@@ -81,8 +81,8 @@ function footer() {
     </div>
     <div class="footer__column">
       <span>Reach me</span>
-      <a href="mailto:nshreenidhi655@gmail.in">nshreenidhi655@gmail.in</a>
-      <a href="tel:+918296133950">8296133950</a>
+      <a href="mailto:sub-shutter@gmail.com">sub-shutter@gmail.com</a>
+      <a href="tel:+919876543210">9876543210</a>
     </div>
     <div class="footer__column">
       <span>Based in</span>
@@ -93,7 +93,7 @@ function footer() {
       <a href="https://instagram.com/sub.shutter" target="_blank" rel="noopener">@sub.shutter</a>
     </div>
   </div>
-  <a class="footer__email" href="mailto:nshreenidhi655@gmail.in">nshreenidhi655@gmail.in</a>
+  <a class="footer__email" href="mailto:sub-shutter@gmail.com">sub-shutter@gmail.com</a>
 </footer>`;
 }
 
@@ -218,7 +218,7 @@ function aboutPage() {
     ['Practice', ['Nidhi is a photographer based in Karnataka, working across animals, landscapes, architecture, botanical studies and art.']],
     ['Commissions', ['Editorial still life, Brand and product, Interiors, Books and prints']],
     ['Location', ['Karnataka, India']],
-    ['Contact', ['<a href="mailto:nshreenidhi655@gmail.in">nshreenidhi655@gmail.in</a>', '<a href="tel:+918296133950">8296133950</a>']],
+    ['Contact', ['<a href="mailto:sub-shutter@gmail.com">sub-shutter@gmail.com</a>', '<a href="tel:+919876543210">9876543210</a>']],
     ['@sub.shutter', ['<a href="https://instagram.com/sub.shutter" target="_blank" rel="noopener">@sub.shutter</a>']]
   ];
   return `${head('About', 'About Nidhi, a photographer based in Karnataka.')}

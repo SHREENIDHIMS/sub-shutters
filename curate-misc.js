@@ -65,7 +65,7 @@ function header() {
 }
 
 function footer() {
-  return `<footer class="footer"><div class="footer__columns"><div class="footer__column"><span class="footer__strong">Sub-Shutters</span><span>Photography by Nidhi</span><span>© 2026</span></div><div class="footer__column"><span>Reach me</span><a href="mailto:nshreenidhi655@gmail.in">nshreenidhi655@gmail.in</a><span>8296133950</span></div><div class="footer__column"><span>Based in</span><span>Karnataka, India</span></div><div class="footer__column footer__column--right"><span>Social</span><a href="https://instagram.com/sub.shutter" target="_blank" rel="noopener">@sub.shutter</a></div></div><a class="footer__email" href="mailto:nshreenidhi655@gmail.in">nshreenidhi655@gmail.in</a></footer>`;
+  return `<footer class="footer"><div class="footer__columns"><div class="footer__column"><span class="footer__strong">Sub-Shutters</span><span>Photography by Nidhi</span><span>© 2026</span></div><div class="footer__column"><span>Reach me</span><a href="mailto:sub-shutter@gmail.com">sub-shutter@gmail.com</a><span>9876543210</span></div><div class="footer__column"><span>Based in</span><span>Karnataka, India</span></div><div class="footer__column footer__column--right"><span>Social</span><a href="https://instagram.com/sub.shutter" target="_blank" rel="noopener">@sub.shutter</a></div></div><a class="footer__email" href="mailto:sub-shutter@gmail.com">sub-shutter@gmail.com</a></footer>`;
 }
 
 function page(collection, next) {
