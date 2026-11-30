@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="generator" content="Local rebuild from extracted spec">
+<title>Sub-Shutters — Nidhi</title>
+<meta name="description" content="Photography by Nidhi, based in Karnataka.">
+<link rel="icon" href="https://framerusercontent.com/images/q0ZULTiANF3BaqsmTKMmIYJerqw.png">
+<link rel="apple-touch-icon" href="https://framerusercontent.com/images/q0ZULTiANF3BaqsmTKMmIYJerqw.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://framerusercontent.com" crossorigin>
+<link rel="stylesheet" href="styles.css?v=2">
+</head>
+<body>
+<div class="root">
+  <div class="screen">
+
+    <header class="header" aria-label="Primary">
+      <a class="name" href="./" aria-current="page">
+        <span>Sub-Shutters</span><span class="muted">Nidhi · The Photo Gallery</span>
+      </a>
+      <div class="status">Photography by Nidhi</div>
+      <nav class="nav" aria-label="Sections">
+        <a href="./" aria-current="page">Work</a>
+        <a href="./index">Index</a>
+        <a href="./about">About</a>
+      </nav>
+    </header>
+
+    <main class="stage" id="stage" role="img" aria-label="Image carousel">
+      <canvas id="carousel-canvas"></canvas>
+      <canvas id="overlay-canvas" aria-hidden="true"></canvas>
+      <div class="caption" id="caption" aria-live="polite">
+        <span><span class="caption__title"></span><span class="caption__tag"></span></span>
+        <span class="caption__count"></span>
+      </div>
+    </main>
+
+    <div class="intro">
+      <p>Nidhi is a photographer based in Karnataka. <span class="muted">Scroll or drag to browse, click a frame to open it.</span></p>
+    </div>
+
+  </div>
+  <div id="overlay"></div>
+</div>
+
+<script src="carousel.js?v=2"></script>
+</body>
+</html>
