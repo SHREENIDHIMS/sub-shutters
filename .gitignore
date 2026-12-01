@@ -1,0 +1,6 @@
+# Generated reference build output
+dist/
+
+# Node
+node_modules/
+npm-debug.log*

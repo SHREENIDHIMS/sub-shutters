@@ -1,10 +1,21 @@
-/* Generates the secondary static pages from the extracted live-site data. */
+/* Reference generator for the secondary pages, built from the original
+   extracted site data in ./data.
+
+   The published site was rebuilt later from a different, locally hosted
+   image set, so this script intentionally writes to dist/secondary/ instead
+   of overwriting the live pages. Run `node build-secondary.js` for a
+   reference build, or set OUT_DIR to choose another target.
+
+   For the live index pages, `sync-index.js` is the source of truth. */
+
 const fs = require('fs');
 const path = require('path');
 
-const DATA = process.env.PROJECT_DATA ||
-  'C:\\Users\\Shreenidhi\\AppData\\Local\\Temp\\opencode\\project-data.json';
-const OUT = __dirname;
+const DATA = process.env.PROJECT_DATA || path.join(__dirname, 'data', 'project-data.json');
+const OUT = process.env.OUT_DIR || path.join(__dirname, 'dist', 'secondary');
+const TEMP = path.dirname(DATA);
+const SITE_URL = (process.env.SITE_URL || 'https://sub-shutters.com').replace(/\/$/, '');
+const OG_IMAGE = SITE_URL + '/images/misc-m-001.jpg';
 const IMG = 'https://framerusercontent.com/images/';
 
 const data = JSON.parse(fs.readFileSync(DATA, 'utf8'));
@@ -27,7 +38,15 @@ const GRID_ORDERS = {
     'palm-studies', 'ochre-house', 'petals', 'long-neck', 'white-rooms', 'red-light',
     'desert-notes', 'concrete-peak', 'small-furniture', 'gull']
 };
-const TEMP = path.dirname(DATA);
+// Five field collections that live outside the original extract.
+const EXTRA = [
+  { slug: 'red-thread', title: 'Red Thread', category: 'Art', year: '2026', client: 'Self-initiated', frames: 2, cover: '/images/misc-m-004.jpg' },
+  { slug: 'garden-studies', title: 'Garden Studies', category: 'Botanical', year: '2026', client: 'Self-initiated', frames: 13, cover: '/images/misc-m-002.jpg' },
+  { slug: 'built-forms', title: 'Built Forms', category: 'Architecture', year: '2026', client: 'Self-initiated', frames: 16, cover: '/images/misc-m-006.jpg' },
+  { slug: 'quiet-figures', title: 'Quiet Figures', category: 'Portrait', year: '2026', client: 'Self-initiated', frames: 5, cover: '/images/misc-m-018.jpg' },
+  { slug: 'dusk-lines', title: 'Dusk Lines', category: 'Landscape', year: '2026', client: 'Self-initiated', frames: 46, cover: '/images/misc-m-001.jpg' }
+];
+const TOTAL = projects.length + EXTRA.length;
 const LAYOUT = JSON.parse(fs.readFileSync(path.join(TEMP, 'gallery-layout.json'), 'utf8'));
 const NEXT = JSON.parse(fs.readFileSync(path.join(TEMP, 'next-links.json'), 'utf8'));
 const COVERS = JSON.parse(fs.readFileSync(path.join(TEMP, 'cover-images.json'), 'utf8'));
@@ -38,16 +57,36 @@ const esc = s => String(s == null ? '' : s)
 
 const ORDER = ['Still life', 'Animals', 'Botanical', 'Nature', 'Architecture', 'Portrait', 'Landscape', 'Objects', 'Art'];
 
-function head(title, description) {
+function ogBlock(title, description, image) {
+  const img = image || OG_IMAGE;
+  const metas = [
+    ['property', 'og:type', 'website'],
+    ['property', 'og:site_name', 'Sub-Shutters'],
+    ['property', 'og:title', title],
+    ['property', 'og:description', description],
+    ['property', 'og:image', img],
+    ['property', 'og:image:alt', title],
+    ['name', 'twitter:card', 'summary_large_image'],
+    ['name', 'twitter:title', title],
+    ['name', 'twitter:description', description],
+    ['name', 'twitter:image', img]
+  ];
+  return metas.map(([attr, key, value]) =>
+    `<meta ${attr}="${key}" content="${esc(value)}">`).join('\n');
+}
+
+function head(title, description, image, type) {
+  const full = title + ' — Sub-Shutters';
   return `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width">
-<title>${esc(title)} — Sub-Shutters</title>
+<title>${esc(full)}</title>
 <meta name="description" content="${esc(description)}">
-<link rel="icon" href="${IMG}q0ZULTiANF3BaqsmTKMmIYJerqw.png">
-<link rel="apple-touch-icon" href="${IMG}q0ZULTiANF3BaqsmTKMmIYJerqw.png">
+${ogBlock(full, description, image, type)}
+<link rel="icon" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/favicon.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://framerusercontent.com" crossorigin>
 <link rel="stylesheet" href="/styles.css">
@@ -94,6 +133,11 @@ function footer() {
     </div>
   </div>
   <a class="footer__email" href="mailto:sub-shutter@gmail.com">sub-shutter@gmail.com</a>
+  <div class="footer__fit" aria-label="sub-shutter@gmail.com">
+    <svg viewBox="0 0 1067.84 96" role="link" tabindex="0" aria-label="sub-shutter@gmail.com">
+      <foreignObject width="100%" height="100%" class="footer__fit-object" transform="scale(1)"><h2 class="footer__fit-text"><a href="mailto:sub-shutter@gmail.com">sub-shutter@gmail.com</a></h2></foreignObject>
+    </svg>
+  </div>
 </footer>`;
 }
 
@@ -108,8 +152,8 @@ function letters(text) {
   }).join('');
 }
 
-function coverBars(project) {
-  const n = Math.max(1, Number(project.meta && project.meta.Frames) || project.gallery.length);
+function coverBars(count) {
+  const n = Math.max(1, Number(count) || 1);
   return `<span class="cover__bars" aria-hidden="true">${Array.from({ length: n }, () => '<span></span>').join('')}</span>`;
 }
 
@@ -118,17 +162,30 @@ function imageAttrs(cover) {
   return ` srcset="${esc(cover.srcset)}" sizes="${esc(cover.sizes)}"`;
 }
 
-function projectCard(project, i) {
+function projectCard(project) {
   const cover = COVERS[project.slug] || {};
   const src = cover.src || `${IMG}${esc(project.cover)}`;
   return `<a class="project-card" href="/work/${esc(project.slug)}/" data-category="${esc(project.category)}">
   <span class="cover">
     <img src="${esc(src)}"${imageAttrs(cover)} alt="" loading="lazy" decoding="async">
-    ${coverBars(project)}
+    ${coverBars(project.meta && project.meta.Frames || project.gallery.length)}
   </span>
   <span class="project-caption">
     <span class="project-caption__title">${esc(project.title)}</span>
     <span class="project-caption__meta">${esc(project.category)}, ${esc(project.year)}</span>
+  </span>
+</a>`;
+}
+
+function extraCard(collection) {
+  return `<a class="project-card" href="/work/${esc(collection.slug)}/" data-category="${esc(collection.category)}">
+  <span class="cover">
+    <img src="${esc(collection.cover)}" alt="" loading="lazy" decoding="async">
+    ${coverBars(collection.frames)}
+  </span>
+  <span class="project-caption">
+    <span class="project-caption__title">${esc(collection.title)}</span>
+    <span class="project-caption__meta">${esc(collection.category)}, ${esc(collection.year)}</span>
   </span>
 </a>`;
 }
@@ -148,11 +205,24 @@ function listRow(project) {
 </a>`;
 }
 
+function extraRow(collection) {
+  return `<a class="list-row" href="/work/${esc(collection.slug)}/" data-category="${esc(collection.category)}">
+  <span class="list-row__year">${esc(collection.year)}</span>
+  <span class="list-row__project">${esc(collection.title)}</span>
+  <span class="list-row__category">${esc(collection.category)}</span>
+  <span class="list-row__client">${esc(collection.client)}</span>
+  <span class="list-row__frames">${esc(collection.frames)}</span>
+  <span class="list-row__cover" aria-hidden="true">
+    <img src="${esc(collection.cover)}" alt="" loading="lazy" decoding="async">
+  </span>
+</a>`;
+}
+
 function filterPills() {
-  const counts = Object.fromEntries(ORDER.map(c => [c, projects.filter(p => p.category === c).length]));
+  const all = projects.concat(EXTRA);
   return `<div class="filters" role="group" aria-label="Filter projects">
-    <button class="pill is-active" type="button" data-filter="all">All ${projects.length}</button>
-    ${ORDER.map(c => `<button class="pill" type="button" data-filter="${esc(c)}">${esc(c)}</button>`).join('')}
+    <button class="pill is-active" type="button" data-filter="all">All ${TOTAL}</button>
+    ${ORDER.map(c => `<button class="pill" type="button" data-filter="${esc(c)}">${esc(c)} ${all.filter(p => p.category === c).length}</button>`).join('')}
   </div>`;
 }
 
@@ -161,6 +231,16 @@ const COLUMN_GROUPS = {
   tablet: [6, 5, 5],
   mobile: [8, 8]
 };
+
+function extraColumns(variant) {
+  const groups = COLUMN_GROUPS[variant];
+  const cards = EXTRA.map(extraCard);
+  const per = Math.ceil(cards.length / groups.length);
+  return groups.map((_, i) => {
+    const slice = cards.slice(i * per, (i + 1) * per);
+    return slice.length ? `<div class="projects__column">\n      ${slice.join('\n      ')}\n    </div>` : '';
+  }).filter(Boolean).join('\n    ');
+}
 
 function gridColumns(variant) {
   const groups = COLUMN_GROUPS[variant];
@@ -173,20 +253,35 @@ function gridColumns(variant) {
   }).join('\n    ');
 }
 
+function archiveSection() {
+  return `<section class="archive-collections" aria-labelledby="field-archive-title">
+    <p class="archive-collections__eyebrow">Field archive</p>
+    <h2 id="field-archive-title">Newly sorted collections</h2>
+    <div class="archive-collections__links">
+      ${EXTRA.map(c => `<a href="/work/${esc(c.slug)}/"><span>${esc(c.title)}</span><span>${esc(c.category)}</span></a>`).join('\n      ')}
+    </div>
+  </section>`;
+}
+
 function indexPage(view) {
   const isList = view === 'list';
+  const listRows = listProjects.map(listRow).concat(EXTRA.map(extraRow));
   const grid = isList
     ? `<div class="list-table">
     <div class="list-table__head" aria-hidden="true">
       <span>Year</span><span>Project</span><span>Category</span><span>Client</span><span>Frames</span>
     </div>
     <div class="list-table__rows">
-      ${listProjects.map(listRow).join('\n      ')}
+      ${listRows.join('\n      ')}
     </div>
   </div>`
     : ['desktop', 'tablet', 'mobile'].map(variant => `<div class="projects projects--grid grid--${variant}">
     ${gridColumns(variant)}
+  </div>
+  <div class="projects projects--grid grid--${variant} added-collections" aria-label="Additional collections">
+    ${extraColumns(variant)}
   </div>`).join('\n  ');
+  const copy = `${TOTAL} projects since 2022, newest first.`;
   return `${head(isList ? 'Index — List' : 'Index', 'Every project by Sub-Shutters, still life, animals, architecture and landscape, filterable by category.')}
 <body class="page page--index">
 ${header('index')}
@@ -198,13 +293,12 @@ ${header('index')}
         <a class="pill ${isList ? '' : 'is-active'}" href="/index/">Grid</a>
         <a class="pill ${isList ? 'is-active' : ''}" href="/index/list/">List</a>
       </div>
-      <p class="body-copy">${isList
-        ? 'Sixteen projects since 2022, newest first. Hover a row to see the cover, click to open.'
-        : 'Sixteen projects since 2022, newest first. Click a frame to open it.'}</p>
+      <p class="body-copy">${copy} ${isList ? 'Hover a row to see the cover, click to open.' : 'Click a frame to open it.'}</p>
     </div>
   </section>
   ${isList ? '' : filterPills()}
   ${grid}
+  ${isList ? '' : archiveSection()}
 </main>
 ${footer()}
 <script src="/secondary.js"></script>
@@ -213,15 +307,31 @@ ${footer()}
 `;
 }
 
+function contactForm() {
+  return `<form class="contact__form" action="mailto:sub-shutter@gmail.com" method="post" enctype="text/plain" data-contact-form data-endpoint="">
+      <div class="contact__fields">
+        <label><span>Name</span><input type="text" required name="name" placeholder="Your name" autocomplete="name"></label>
+        <label><span>Email</span><input type="email" required name="email" placeholder="you@studio.com" autocomplete="email"></label>
+        <label><span>Message</span><textarea required name="message" placeholder="A few lines about the project"></textarea></label>
+      </div>
+      <button class="pill pill--dark" type="submit">Send message</button>
+      <p class="contact__status" role="status" aria-live="polite"></p>
+      <div class="contact__hp" aria-hidden="true">
+        <label>Leave this empty<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label>
+      </div>
+    </form>`;
+}
+
 function aboutPage() {
   const info = [
-    ['Practice', ['Nidhi is a photographer based in Karnataka, working across animals, landscapes, architecture, botanical studies and art.']],
+    ['Practice', ['The Photo Gallery working mostly with still life, animals and architecture. Clients are brands, magazines and small publishers. Each project starts with a single lighting test and ends with a short edit, rarely more than twenty frames.']],
     ['Commissions', ['Editorial still life, Brand and product, Interiors, Books and prints']],
-    ['Location', ['Karnataka, India']],
-    ['Contact', ['<a href="mailto:sub-shutter@gmail.com">sub-shutter@gmail.com</a>', '<a href="tel:+919876543210">9876543210</a>']],
-    ['@sub.shutter', ['<a href="https://instagram.com/sub.shutter" target="_blank" rel="noopener">@sub.shutter</a>']]
+    ['Worked with', ['Pale Press, Half Light Weekly, Studio Nine Rooms, Northwind Quarterly, Oro Ceramics, Fold &amp; Field, Casa Maré Stays, Lowlight Books, Slow Kiln Review']],
+    ['Shown at', ['Solo show, Galeria Vela, 2026. Desert Notes, Pale Press, 2024. Still Life Prize shortlist, 2023.']],
+    ['Reach me', ['<a href="mailto:sub-shutter@gmail.com">sub-shutter@gmail.com</a>', '<a href="tel:+919876543210">9876543210</a>']],
+    ['Social', ['<a href="https://instagram.com/sub.shutter" target="_blank" rel="noopener">@sub.shutter</a>']]
   ];
-  return `${head('About', 'About Nidhi, a photographer based in Karnataka.')}
+  return `${head('About', 'About Sub-Shutters, Photography by Nidhi, based in Karnataka: practice, commissions, exhibitions and contact.', SITE_URL + '/images/adiyogi-statue-bw.jpg')}
 <body class="page page--about">
 ${header('about')}
 <main class="page__main about">
@@ -235,7 +345,7 @@ ${header('about')}
     </div>
     <p class="about__statement">I start every day with a lighting test and end it with one frame that holds.</p>
     <div class="about__portrait">
-      <img src="${IMG}9AB3ZWh6FEtyt1NtuwzaNBaUpJo.jpg?width=600&amp;height=900" srcset="${IMG}9AB3ZWh6FEtyt1NtuwzaNBaUpJo.jpg?width=600&amp;height=900 600w" sizes="(min-width: 1200px) calc(max((100vw - 60px) / 4, 50px) * 2 + 12px), (min-width: 810px) and (max-width: 1199.98px) calc(100vw - 24px), (max-width: 809.98px) calc(100vw - 24px)" alt="Portrait in red and blue light" loading="lazy" decoding="async">
+      <img src="/images/adiyogi-statue-bw.jpg" alt="Monochrome study of the Adiyogi statue against the sky" loading="lazy" decoding="async">
     </div>
   </div>
   <section class="contact">
@@ -243,25 +353,7 @@ ${header('about')}
       <p class="contact__kicker">Write to me</p>
       <p class="contact__title">Tell me about the brief, the dates and where the photographs will live.</p>
     </div>
-    <form class="contact__form" method="post" data-framer-form>
-      <div class="contact__fields">
-        <label><span>Name</span><input type="text" required name="name" placeholder="Your name"></label>
-        <label><span>Email</span><input type="email" required name="email" placeholder="you@studio.com"></label>
-        <label><span>Message</span><textarea required name="message" placeholder="A few lines about the project"></textarea></label>
-      </div>
-      <button class="pill pill--dark" type="submit">Send message</button>
-      <input type="text" name="website" tabindex="-1" autocomplete="one-time-code" aria-hidden="true">
-      <input type="text" name="company" tabindex="-1" autocomplete="one-time-code" aria-hidden="true">
-      <input type="text" name="message" tabindex="-1" autocomplete="one-time-code" aria-hidden="true">
-      <input type="text" name="subject" tabindex="-1" autocomplete="one-time-code" aria-hidden="true">
-      <input type="text" name="title" tabindex="-1" autocomplete="one-time-code" aria-hidden="true">
-      <input type="text" name="description" tabindex="-1" autocomplete="one-time-code" aria-hidden="true">
-      <input type="text" name="feedback" tabindex="-1" autocomplete="one-time-code" aria-hidden="true">
-      <input type="text" name="notes" tabindex="-1" autocomplete="one-time-code" aria-hidden="true">
-      <input type="text" name="details" tabindex="-1" autocomplete="one-time-code" aria-hidden="true">
-      <input type="text" name="remarks" tabindex="-1" autocomplete="one-time-code" aria-hidden="true">
-      <input type="text" name="comments" tabindex="-1" autocomplete="one-time-code" aria-hidden="true">
-    </form>
+    ${contactForm()}
   </section>
 </main>
 ${footer()}
@@ -295,7 +387,7 @@ function workPage(p) {
   const meta = Object.keys(p.meta).map(key =>
     `<div class="work__meta-item"><span class="work__meta-label">${esc(key)}</span><span>${esc(p.meta[key])}</span></div>`
   ).join('\n    ');
-  return `${head(p.title, p.description)}
+  return `${head(p.title, p.description, SITE_URL + '/images/' + esc(p.cover))}
 <body class="page page--work">
 ${header('work')}
 <main class="page__main work">

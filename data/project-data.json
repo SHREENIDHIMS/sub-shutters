@@ -1,0 +1,930 @@
+{
+  "projects": [
+    {
+      "slug": "afternoon-objects",
+      "title": "Afternoon Objects",
+      "category": "Still life",
+      "year": "2026",
+      "meta": {
+        "Year": "2026",
+        "Client": "Self-initiated",
+        "Location": "Lisbon studio",
+        "Frames": "10"
+      },
+      "description": "One window, one table, the hour between three and five. Whatever looked good at the market that morning, photographed before it went soft. Nothing was styled for longer than ten minutes.",
+      "cover": "V5ntL69bjUHaAHhMFMXMDsrY0.jpg",
+      "gallery": [
+        {
+          "file": "V5ntL69bjUHaAHhMFMXMDsrY0.jpg",
+          "caption": "Blood Orange",
+          "number": "01"
+        },
+        {
+          "file": "CKHFQdFsMhhRdqvB3JDA7TQL0U.jpg",
+          "caption": "Cobalt Vase",
+          "number": "02"
+        },
+        {
+          "file": "88ybU4RZrJYYZuEQcd4lJF3aGMU.jpg",
+          "caption": "Peach",
+          "number": "03"
+        },
+        {
+          "file": "Ww0oUrUUfTwQydve2jvRYYeArVI.jpg",
+          "caption": "Fig",
+          "number": "04"
+        },
+        {
+          "file": "H7EKi1jGFbfzyx0Dsdp8uI3ONLA.jpg",
+          "caption": "Two Glasses",
+          "number": "05"
+        },
+        {
+          "file": "zIakpsCdJahKib18atl6CJW9IU.jpg",
+          "caption": "Red Stool",
+          "number": "06"
+        },
+        {
+          "file": "a7flKvxvnOxdWdjRvtF65kohhmI.jpg",
+          "caption": "Moka",
+          "number": "07"
+        },
+        {
+          "file": "fcbxF6xK3dwlzrnEfjSaeOF7TM.jpg",
+          "caption": "Black Pot",
+          "number": "08"
+        },
+        {
+          "file": "huNg1de8HYRISiGEX5tIYtHSrw.jpg",
+          "caption": "Pear",
+          "number": "09"
+        },
+        {
+          "file": "UKHDZKLOYLP8g7kKCM9AWOCdA.jpg",
+          "caption": "Shears",
+          "number": "10"
+        }
+      ],
+      "next": {
+        "slug": "petals",
+        "title": "Petals"
+      }
+    },
+    {
+      "slug": "moka",
+      "title": "Moka",
+      "category": "Still life",
+      "year": "2025",
+      "meta": {
+        "Year": "2025",
+        "Client": "Oro Ceramics",
+        "Location": "Lisbon studio",
+        "Frames": "8"
+      },
+      "description": "A catalogue for a small ceramics studio, shot like a kitchen at seven in the morning. Steel, glaze and a little steam.",
+      "cover": "a7flKvxvnOxdWdjRvtF65kohhmI.jpg",
+      "gallery": [
+        {
+          "file": "a7flKvxvnOxdWdjRvtF65kohhmI.jpg",
+          "caption": "Moka",
+          "number": "01"
+        },
+        {
+          "file": "N13cI0RK7NntRYeej36BU8s.jpg",
+          "caption": "Pouring Jug",
+          "number": "02"
+        },
+        {
+          "file": "zqJdrsZ4oMcEnGlHkUslsVFdZ0.jpg",
+          "caption": "Moss Cup",
+          "number": "03"
+        },
+        {
+          "file": "a30QBCufJ1RATsMH6Bt69q7WLng.jpg",
+          "caption": "Ladle",
+          "number": "04"
+        },
+        {
+          "file": "fcbxF6xK3dwlzrnEfjSaeOF7TM.jpg",
+          "caption": "Black Pot",
+          "number": "05"
+        },
+        {
+          "file": "pMuuHB2aHizzEL3DtOS3tsLMOJs.jpg",
+          "caption": "Stapler",
+          "number": "06"
+        },
+        {
+          "file": "Rd5tYYdm5i6kIx47SQPhCbFU.jpg",
+          "caption": "Compass",
+          "number": "07"
+        },
+        {
+          "file": "1Bc5CLrH9cd6UOsYOCe11q4yf8.jpg",
+          "caption": "Glass Ring",
+          "number": "08"
+        }
+      ],
+      "next": {
+        "slug": "white-rooms",
+        "title": "White Rooms"
+      }
+    },
+    {
+      "slug": "cobalt",
+      "title": "Cobalt",
+      "category": "Still life",
+      "year": "2024",
+      "meta": {
+        "Year": "2024",
+        "Client": "Slow Kiln Review",
+        "Location": "Lisbon studio",
+        "Frames": "8"
+      },
+      "description": "Blue glass and blue ceramics against warm paper. A short series made for the cover and inside pages of a ceramics review.",
+      "cover": "CKHFQdFsMhhRdqvB3JDA7TQL0U.jpg",
+      "gallery": [
+        {
+          "file": "CKHFQdFsMhhRdqvB3JDA7TQL0U.jpg",
+          "caption": "Cobalt Vase",
+          "number": "01"
+        },
+        {
+          "file": "H7EKi1jGFbfzyx0Dsdp8uI3ONLA.jpg",
+          "caption": "Two Glasses",
+          "number": "02"
+        },
+        {
+          "file": "1Bc5CLrH9cd6UOsYOCe11q4yf8.jpg",
+          "caption": "Glass Ring",
+          "number": "03"
+        },
+        {
+          "file": "m3V0TJNFWCyKsNZ6hNd11pECmY.jpg",
+          "caption": "Glass Bird",
+          "number": "04"
+        },
+        {
+          "file": "Pd42X9UYx4YdqDa2fpcqZQ65Nk.jpg",
+          "caption": "Glass Cat",
+          "number": "05"
+        },
+        {
+          "file": "VJi7q3Pf8fob3EXKMF8HEMNA0.jpg",
+          "caption": "Orange Bubbles",
+          "number": "06"
+        },
+        {
+          "file": "VbFbBNpGbRBnXmxsKtiK73MWE8.jpg",
+          "caption": "Dark Bloom",
+          "number": "07"
+        },
+        {
+          "file": "COQpQ9Jlma7kkVzr8Xic2U0slBg.jpg",
+          "caption": "Three Drops",
+          "number": "08"
+        }
+      ],
+      "next": {
+        "slug": "desert-notes",
+        "title": "Desert Notes"
+      }
+    },
+    {
+      "slug": "palm-studies",
+      "title": "Palm Studies",
+      "category": "Nature",
+      "year": "2023",
+      "meta": {
+        "Year": "2023",
+        "Client": "Casa Maré Stays",
+        "Location": "Madeira",
+        "Frames": "6"
+      },
+      "description": "Leaves photographed from below against open sky. A series about pattern and repetition, shot in a single garden.",
+      "cover": "Dlwqbpa1D8pe2zceqLOwT3qSV8.jpg",
+      "gallery": [
+        {
+          "file": "Dlwqbpa1D8pe2zceqLOwT3qSV8.jpg",
+          "caption": "Fan Palm",
+          "number": "01"
+        },
+        {
+          "file": "oaEk8yXQteLUXZxN3lA3IHcU.jpg",
+          "caption": "Stone Pine",
+          "number": "02"
+        },
+        {
+          "file": "bzFbc0wsof2vuaPgZ95viykGKE.jpg",
+          "caption": "Camp",
+          "number": "03"
+        },
+        {
+          "file": "HwNiJIzug4Qw5uv5S2HU9Qz06U.jpg",
+          "caption": "Surf Rocks",
+          "number": "04"
+        },
+        {
+          "file": "1GoClxbewrZWeku8hkSzVpvLGlA.jpg",
+          "caption": "Low Tide",
+          "number": "05"
+        },
+        {
+          "file": "2IoksE8LzhZ5Pnv7JnE0Q1QP9Jc.jpg",
+          "caption": "Pier",
+          "number": "06"
+        }
+      ],
+      "next": {
+        "slug": "small-furniture",
+        "title": "Small Furniture"
+      }
+    },
+    {
+      "slug": "petals",
+      "title": "Petals",
+      "category": "Botanical",
+      "year": "2026",
+      "meta": {
+        "Year": "2026",
+        "Client": "Fold & Field",
+        "Location": "Lisbon studio",
+        "Frames": "9"
+      },
+      "description": "Cut flowers bought on a Friday and shot over the weekend as they opened, turned and dropped. One stem per frame, the same grey card behind every one.",
+      "cover": "RlPxtggtRrLUK19p0PapIZTYAGo.jpg",
+      "gallery": [
+        {
+          "file": "RlPxtggtRrLUK19p0PapIZTYAGo.jpg",
+          "caption": "Ranunculus",
+          "number": "01"
+        },
+        {
+          "file": "dBycvkYMBvRLMIKg9pyllchwGw.jpg",
+          "caption": "Iris Bed",
+          "number": "02"
+        },
+        {
+          "file": "cqfQt8Gk6HyGxGEWxG9E6wvV0g.jpg",
+          "caption": "Bearded Iris",
+          "number": "03"
+        },
+        {
+          "file": "wG3twp5LbDi62e5k3TfI8LoWAcs.jpg",
+          "caption": "Cream Tulip",
+          "number": "04"
+        },
+        {
+          "file": "lXQGYs6hKa9Hp14EeKPtdyEV1qg.jpg",
+          "caption": "Paper Poppy",
+          "number": "05"
+        },
+        {
+          "file": "looaYHbwO9qwWfgWWtBNItXAE.jpg",
+          "caption": "Chamomile",
+          "number": "06"
+        },
+        {
+          "file": "ha337gcyJ8k5XDH6qfJEjJyC3PE.jpg",
+          "caption": "White Tulip",
+          "number": "07"
+        },
+        {
+          "file": "1YBP4Bm6yNKZWjgcrd6R6z6s8m0.jpg",
+          "caption": "Dry Branch",
+          "number": "08"
+        },
+        {
+          "file": "jbdmrljs8wqY5D4gVSOY68ItNVI.jpg",
+          "caption": "Red Poppy",
+          "number": "09"
+        }
+      ],
+      "next": {
+        "slug": "blue-morpho",
+        "title": "Blue Morpho"
+      }
+    },
+    {
+      "slug": "white-rooms",
+      "title": "White Rooms",
+      "category": "Architecture",
+      "year": "2025",
+      "meta": {
+        "Year": "2025",
+        "Client": "Casa Maré Stays",
+        "Location": "Comporta",
+        "Frames": "8"
+      },
+      "description": "Six rooms in a converted farmhouse, photographed only in the hours when the light came in sideways. No people, no flowers, no styling.",
+      "cover": "JeTuLM3D5KNuRsiRQxmi9hGL5cE.jpg",
+      "gallery": [
+        {
+          "file": "JeTuLM3D5KNuRsiRQxmi9hGL5cE.jpg",
+          "caption": "White Curve",
+          "number": "01"
+        },
+        {
+          "file": "C3iTvMigGtXZ9DCvs1Opyw4w.jpg",
+          "caption": "Kitchen Table",
+          "number": "02"
+        },
+        {
+          "file": "1QNUuI10cPhvdWdXUGwzNfSWFA.jpg",
+          "caption": "Bentwood Chair",
+          "number": "03"
+        },
+        {
+          "file": "KBipd5LAKyPW38nw9aK2265ajzg.jpg",
+          "caption": "Blue Arch",
+          "number": "04"
+        },
+        {
+          "file": "R9K1m8PbyQliCLzKy1dDRMWWMEM.jpg",
+          "caption": "Stair Light",
+          "number": "05"
+        },
+        {
+          "file": "P29NHjL718zsiOMzX07GRIsnQ.jpg",
+          "caption": "Ribbon Wall",
+          "number": "06"
+        },
+        {
+          "file": "22CBDXBAA5r8AZCEsJasr8XCXwg.jpg",
+          "caption": "Balconies",
+          "number": "07"
+        },
+        {
+          "file": "5JyaaTrpNqF5VtijWBNC7WZ46Q.jpg",
+          "caption": "Red Chair",
+          "number": "08"
+        }
+      ],
+      "next": {
+        "slug": "soft-animals",
+        "title": "Soft Animals"
+      }
+    },
+    {
+      "slug": "desert-notes",
+      "title": "Desert Notes",
+      "category": "Landscape",
+      "year": "2024",
+      "meta": {
+        "Year": "2024",
+        "Client": "Pale Press",
+        "Location": "Tabernas, Spain",
+        "Frames": "8"
+      },
+      "description": "Ten days driving between small towns, stopping when the ground changed colour. Printed later as a small book of the same name.",
+      "cover": "UAeSP5KuCbiU5z5zIm3g3lxAZA.jpg",
+      "gallery": [
+        {
+          "file": "UAeSP5KuCbiU5z5zIm3g3lxAZA.jpg",
+          "caption": "Sandstone",
+          "number": "01"
+        },
+        {
+          "file": "MU46IjxFqbn5yxcaMFyGDoxV68.jpg",
+          "caption": "Hoodoo",
+          "number": "02"
+        },
+        {
+          "file": "A6gHOLL5zPQeq5Li0UEkr5KiLk.jpg",
+          "caption": "Balloon",
+          "number": "03"
+        },
+        {
+          "file": "Hr9YarfugYdkK6gPHo3E8QR5SxQ.jpg",
+          "caption": "Cloud Ridge",
+          "number": "04"
+        },
+        {
+          "file": "SvhXnErPlWQ5rV7tzq5N5G6uKkE.jpg",
+          "caption": "Last Light",
+          "number": "05"
+        },
+        {
+          "file": "MiF0oGelH0QFNsVv7ahNoiXuzE.jpg",
+          "caption": "Blue Hour",
+          "number": "06"
+        },
+        {
+          "file": "ZxJ1TInRCnFOTE39R5zuKPbxe6o.jpg",
+          "caption": "Burning Sky",
+          "number": "07"
+        },
+        {
+          "file": "bzFbc0wsof2vuaPgZ95viykGKE.jpg",
+          "caption": "Camp",
+          "number": "08"
+        }
+      ],
+      "next": {
+        "slug": "red-season",
+        "title": "Red Season"
+      }
+    },
+    {
+      "slug": "small-furniture",
+      "title": "Small Furniture",
+      "category": "Objects",
+      "year": "2023",
+      "meta": {
+        "Year": "2023",
+        "Client": "Fold & Field",
+        "Location": "Lisbon studio",
+        "Frames": "6"
+      },
+      "description": "Stools, side tables and one chair, each photographed alone on a painted floor. For a furniture maker's first catalogue.",
+      "cover": "zIakpsCdJahKib18atl6CJW9IU.jpg",
+      "gallery": [
+        {
+          "file": "zIakpsCdJahKib18atl6CJW9IU.jpg",
+          "caption": "Red Stool",
+          "number": "01"
+        },
+        {
+          "file": "5JyaaTrpNqF5VtijWBNC7WZ46Q.jpg",
+          "caption": "Red Chair",
+          "number": "02"
+        },
+        {
+          "file": "1QNUuI10cPhvdWdXUGwzNfSWFA.jpg",
+          "caption": "Bentwood Chair",
+          "number": "03"
+        },
+        {
+          "file": "C3iTvMigGtXZ9DCvs1Opyw4w.jpg",
+          "caption": "Kitchen Table",
+          "number": "04"
+        },
+        {
+          "file": "Rd5tYYdm5i6kIx47SQPhCbFU.jpg",
+          "caption": "Compass",
+          "number": "05"
+        },
+        {
+          "file": "pMuuHB2aHizzEL3DtOS3tsLMOJs.jpg",
+          "caption": "Stapler",
+          "number": "06"
+        }
+      ],
+      "next": {
+        "slug": "ochre-house",
+        "title": "Ochre House"
+      }
+    },
+    {
+      "slug": "blue-morpho",
+      "title": "Blue Morpho",
+      "category": "Nature",
+      "year": "2026",
+      "meta": {
+        "Year": "2026",
+        "Client": "Northwind Quarterly",
+        "Location": "Monteverde, Costa Rica",
+        "Frames": "10"
+      },
+      "description": "A week in a butterfly house before the morning heat. Wings held still for a second at a time, shot handheld with a single reflector.",
+      "cover": "sCsnQSdYaYSt7DinX2v8cNyqjCQ.jpg",
+      "gallery": [
+        {
+          "file": "sCsnQSdYaYSt7DinX2v8cNyqjCQ.jpg",
+          "caption": "Blue Morpho",
+          "number": "01"
+        },
+        {
+          "file": "COQpQ9Jlma7kkVzr8Xic2U0slBg.jpg",
+          "caption": "Three Drops",
+          "number": "02"
+        },
+        {
+          "file": "fzZQrdarZuEsoalmSXEKrSFxNiY.jpg",
+          "caption": "Violet Cloud",
+          "number": "03"
+        },
+        {
+          "file": "Dlwqbpa1D8pe2zceqLOwT3qSV8.jpg",
+          "caption": "Fan Palm",
+          "number": "04"
+        },
+        {
+          "file": "1GoClxbewrZWeku8hkSzVpvLGlA.jpg",
+          "caption": "Low Tide",
+          "number": "05"
+        },
+        {
+          "file": "oaEk8yXQteLUXZxN3lA3IHcU.jpg",
+          "caption": "Stone Pine",
+          "number": "06"
+        },
+        {
+          "file": "ZxJ1TInRCnFOTE39R5zuKPbxe6o.jpg",
+          "caption": "Burning Sky",
+          "number": "07"
+        },
+        {
+          "file": "vS1ZFmKHWjRGnVcKdXLLMCaojA.jpg",
+          "caption": "Green Wave",
+          "number": "08"
+        },
+        {
+          "file": "Kw1Iqgyon40DX31NnRMkSdnCgYc.jpg",
+          "caption": "Night Wave",
+          "number": "09"
+        },
+        {
+          "file": "MiF0oGelH0QFNsVv7ahNoiXuzE.jpg",
+          "caption": "Blue Hour",
+          "number": "10"
+        }
+      ],
+      "next": {
+        "slug": "long-neck",
+        "title": "Long Neck"
+      }
+    },
+    {
+      "slug": "soft-animals",
+      "title": "Soft Animals",
+      "category": "Animals",
+      "year": "2025",
+      "meta": {
+        "Year": "2025",
+        "Client": "Lowlight Books",
+        "Location": "Sintra",
+        "Frames": "7"
+      },
+      "description": "Pictures for a children's book about animals that sleep through the day. Long exposures, low light and a lot of patience.",
+      "cover": "SLa7ZBNd7cSHTihLqp95BlAKOeg.jpg",
+      "gallery": [
+        {
+          "file": "SLa7ZBNd7cSHTihLqp95BlAKOeg.jpg",
+          "caption": "Flamingo",
+          "number": "01"
+        },
+        {
+          "file": "jzFYprXSMGQ1nSUVlRdCmyJjI.jpg",
+          "caption": "Shrike",
+          "number": "02"
+        },
+        {
+          "file": "m3V0TJNFWCyKsNZ6hNd11pECmY.jpg",
+          "caption": "Glass Bird",
+          "number": "03"
+        },
+        {
+          "file": "Pd42X9UYx4YdqDa2fpcqZQ65Nk.jpg",
+          "caption": "Glass Cat",
+          "number": "04"
+        },
+        {
+          "file": "kCA6wMNIHPoGnq7n3g7Ag9qNs.jpg",
+          "caption": "The Herd",
+          "number": "05"
+        },
+        {
+          "file": "gj786iB3BOY1RvneRj7CO4raQw.jpg",
+          "caption": "Whippet",
+          "number": "06"
+        },
+        {
+          "file": "Sb6EhymAeR0H3CsvgRVS7F2JyQE.jpg",
+          "caption": "Mountain Goat",
+          "number": "07"
+        }
+      ],
+      "next": {
+        "slug": "red-light",
+        "title": "Red Light"
+      }
+    },
+    {
+      "slug": "red-season",
+      "title": "Red Season",
+      "category": "Botanical",
+      "year": "2024",
+      "meta": {
+        "Year": "2024",
+        "Client": "Self-initiated",
+        "Location": "Lisbon",
+        "Frames": "6"
+      },
+      "description": "Plants in the city that turn red in autumn, photographed where they grow. Most of them on the same three streets.",
+      "cover": "jbdmrljs8wqY5D4gVSOY68ItNVI.jpg",
+      "gallery": [
+        {
+          "file": "jbdmrljs8wqY5D4gVSOY68ItNVI.jpg",
+          "caption": "Red Poppy",
+          "number": "01"
+        },
+        {
+          "file": "dBycvkYMBvRLMIKg9pyllchwGw.jpg",
+          "caption": "Iris Bed",
+          "number": "02"
+        },
+        {
+          "file": "cqfQt8Gk6HyGxGEWxG9E6wvV0g.jpg",
+          "caption": "Bearded Iris",
+          "number": "03"
+        },
+        {
+          "file": "lXQGYs6hKa9Hp14EeKPtdyEV1qg.jpg",
+          "caption": "Paper Poppy",
+          "number": "04"
+        },
+        {
+          "file": "looaYHbwO9qwWfgWWtBNItXAE.jpg",
+          "caption": "Chamomile",
+          "number": "05"
+        },
+        {
+          "file": "1YBP4Bm6yNKZWjgcrd6R6z6s8m0.jpg",
+          "caption": "Dry Branch",
+          "number": "06"
+        }
+      ],
+      "next": {
+        "slug": "concrete-peak",
+        "title": "Concrete Peak"
+      }
+    },
+    {
+      "slug": "ochre-house",
+      "title": "Ochre House",
+      "category": "Architecture",
+      "year": "2022",
+      "meta": {
+        "Year": "2022",
+        "Client": "Pale Press",
+        "Location": "Marrakech",
+        "Frames": "6"
+      },
+      "description": "A house painted the colour of the ground it stands on. Walls, doors and corners, photographed over two days.",
+      "cover": "G5NHFTZOCeSaYmw8tgopPX6cSY.jpg",
+      "gallery": [
+        {
+          "file": "G5NHFTZOCeSaYmw8tgopPX6cSY.jpg",
+          "caption": "Ochre House",
+          "number": "01"
+        },
+        {
+          "file": "KBipd5LAKyPW38nw9aK2265ajzg.jpg",
+          "caption": "Blue Arch",
+          "number": "02"
+        },
+        {
+          "file": "R9K1m8PbyQliCLzKy1dDRMWWMEM.jpg",
+          "caption": "Stair Light",
+          "number": "03"
+        },
+        {
+          "file": "A6gHOLL5zPQeq5Li0UEkr5KiLk.jpg",
+          "caption": "Dune",
+          "number": "04"
+        },
+        {
+          "file": "MU46IjxFqbn5yxcaMFyGDoxV68.jpg",
+          "caption": "Hoodoo",
+          "number": "05"
+        },
+        {
+          "file": "7vdSEHkTjX0YGAOrGC6N1Pugko.jpg",
+          "caption": "Basalt Cubes",
+          "number": "06"
+        }
+      ],
+      "next": {
+        "slug": "gull",
+        "title": "Gull"
+      }
+    },
+    {
+      "slug": "long-neck",
+      "title": "Long Neck",
+      "category": "Animals",
+      "year": "2026",
+      "meta": {
+        "Year": "2026",
+        "Client": "Half Light Weekly",
+        "Location": "Alentejo",
+        "Frames": "9"
+      },
+      "description": "Portraits of animals that do not care about being photographed. We waited for them to turn, and mostly they did not.",
+      "cover": "q4vgyGyo3HXT4DdLZLjTXa0Hs4.jpg",
+      "gallery": [
+        {
+          "file": "q4vgyGyo3HXT4DdLZLjTXa0Hs4.jpg",
+          "caption": "Giraffe",
+          "number": "01"
+        },
+        {
+          "file": "Sb6EhymAeR0H3CsvgRVS7F2JyQE.jpg",
+          "caption": "Mountain Goat",
+          "number": "02"
+        },
+        {
+          "file": "kCA6wMNIHPoGnq7n3g7Ag9qNs.jpg",
+          "caption": "Red Deer",
+          "number": "03"
+        },
+        {
+          "file": "SLa7ZBNd7cSHTihLqp95BlAKOeg.jpg",
+          "caption": "Flamingo",
+          "number": "04"
+        },
+        {
+          "file": "gj786iB3BOY1RvneRj7CO4raQw.jpg",
+          "caption": "Whippet",
+          "number": "05"
+        },
+        {
+          "file": "x40yKtQS9UwO7VThjrvZWKwO8Rw.jpg",
+          "caption": "Gull",
+          "number": "06"
+        },
+        {
+          "file": "jzFYprXSMGQ1nSUVlRdCmyJjI.jpg",
+          "caption": "Shrike",
+          "number": "07"
+        },
+        {
+          "file": "m3V0TJNFWCyKsNZ6hNd11pECmY.jpg",
+          "caption": "Glass Bird",
+          "number": "08"
+        },
+        {
+          "file": "Pd42X9UYx4YdqDa2fpcqZQ65Nk.jpg",
+          "caption": "Glass Cat",
+          "number": "09"
+        }
+      ],
+      "next": {
+        "slug": "moka",
+        "title": "Moka"
+      }
+    },
+    {
+      "slug": "red-light",
+      "title": "Red Light",
+      "category": "Portrait",
+      "year": "2025",
+      "meta": {
+        "Year": "2025",
+        "Client": "Studio Nine Rooms",
+        "Location": "Lisbon studio",
+        "Frames": "6"
+      },
+      "description": "One red gel, one blue fill and four people who agreed to move slowly. A study in what colour does to a face.",
+      "cover": "9AB3ZWh6FEtyt1NtuwzaNBaUpJo.jpg",
+      "gallery": [
+        {
+          "file": "9AB3ZWh6FEtyt1NtuwzaNBaUpJo.jpg",
+          "caption": "Red Light",
+          "number": "01"
+        },
+        {
+          "file": "Y1Dl2wL2oSvK8LM3Ynzlg7c4Ko.jpg",
+          "caption": "Hands",
+          "number": "02"
+        },
+        {
+          "file": "o1RwWogLtjl897dHR1qpxQ1rs.jpg",
+          "caption": "Lantern",
+          "number": "03"
+        },
+        {
+          "file": "hJX87IwZ6TVRwAWGugaQlUuoU.jpg",
+          "caption": "Amber Fold",
+          "number": "04"
+        },
+        {
+          "file": "VbFbBNpGbRBnXmxsKtiK73MWE8.jpg",
+          "caption": "Ember",
+          "number": "05"
+        },
+        {
+          "file": "ZxJ1TInRCnFOTE39R5zuKPbxe6o.jpg",
+          "caption": "Burning Sky",
+          "number": "06"
+        }
+      ],
+      "next": {
+        "slug": "cobalt",
+        "title": "Cobalt"
+      }
+    },
+    {
+      "slug": "concrete-peak",
+      "title": "Concrete Peak",
+      "category": "Architecture",
+      "year": "2024",
+      "meta": {
+        "Year": "2024",
+        "Client": "Slow Kiln Review",
+        "Location": "Porto",
+        "Frames": "7"
+      },
+      "description": "A brutalist housing block photographed from the outside only, over one long afternoon, as the shadows crossed it.",
+      "cover": "Z9gE1LbmHUTeQbp19SttOCIko.jpg",
+      "gallery": [
+        {
+          "file": "Z9gE1LbmHUTeQbp19SttOCIko.jpg",
+          "caption": "Concrete Peak",
+          "number": "01"
+        },
+        {
+          "file": "HgefJZfpQzr05NtxP7vqd8kByQ.jpg",
+          "caption": "Diving Boards",
+          "number": "02"
+        },
+        {
+          "file": "P29NHjL718zsiOMzX07GRIsnQ.jpg",
+          "caption": "Ribbon Wall",
+          "number": "03"
+        },
+        {
+          "file": "22CBDXBAA5r8AZCEsJasr8XCXwg.jpg",
+          "caption": "Balconies",
+          "number": "04"
+        },
+        {
+          "file": "7vdSEHkTjX0YGAOrGC6N1Pugko.jpg",
+          "caption": "Basalt Cubes",
+          "number": "05"
+        },
+        {
+          "file": "j0bRqyVwsHZa6XSfGmnxZuD9SM.jpg",
+          "caption": "Cable Car",
+          "number": "06"
+        },
+        {
+          "file": "Hr9YarfugYdkK6gPHo3E8QR5SxQ.jpg",
+          "caption": "Cloud Ridge",
+          "number": "07"
+        }
+      ],
+      "next": {
+        "slug": "palm-studies",
+        "title": "Palm Studies"
+      }
+    },
+    {
+      "slug": "gull",
+      "title": "Gull",
+      "category": "Animals",
+      "year": "2022",
+      "meta": {
+        "Year": "2022",
+        "Client": "Self-initiated",
+        "Location": "Peniche",
+        "Frames": "7"
+      },
+      "description": "Gulls on the harbour wall at the end of the day. The first series that made it into a show.",
+      "cover": "x40yKtQS9UwO7VThjrvZWKwO8Rw.jpg",
+      "gallery": [
+        {
+          "file": "x40yKtQS9UwO7VThjrvZWKwO8Rw.jpg",
+          "caption": "Gull",
+          "number": "01"
+        },
+        {
+          "file": "jzFYprXSMGQ1nSUVlRdCmyJjI.jpg",
+          "caption": "Shrike",
+          "number": "02"
+        },
+        {
+          "file": "Kw1Iqgyon40DX31NnRMkSdnCgYc.jpg",
+          "caption": "Night Wave",
+          "number": "03"
+        },
+        {
+          "file": "vS1ZFmKHWjRGnVcKdXLLMCaojA.jpg",
+          "caption": "Green Wave",
+          "number": "04"
+        },
+        {
+          "file": "2IoksE8LzhZ5Pnv7JnE0Q1QP9Jc.jpg",
+          "caption": "Pier",
+          "number": "05"
+        },
+        {
+          "file": "HwNiJIzug4Qw5uv5S2HU9Qz06U.jpg",
+          "caption": "Surf Rocks",
+          "number": "06"
+        },
+        {
+          "file": "1GoClxbewrZWeku8hkSzVpvLGlA.jpg",
+          "caption": "Low Tide",
+          "number": "07"
+        }
+      ],
+      "next": {
+        "slug": null,
+        "title": null
+      }
+    }
+  ],
+  "listPageNotes": "Fetched https://arenvale.framer.photos/index/list. Table columns: Year, Project, Category, Client, Frames. Rows sorted newest first: Afternoon Objects, Petals, Blue Morpho, Long Neck, Moka, White Rooms, Soft Animals, Red Light, Cobalt, Desert Notes, Red Season, Concrete Peak, Palm Studies, Small Furniture, Ochre House, Gull. Each row is a link to ../work/<slug> and includes a hover cover image; all 16 hover covers match the first gallery image on the corresponding work page. List-page text: \"Sixteen projects since 2022, newest first. Hover a row to see the cover, click to open.\" Grid/list toggle at /index and /index/list. Gull is the last project in the work sequence and has no \"Next project\" link; it shows \"Back to Index / All projects\" instead, so its next field is null. All extracted text and image filenames were cross-checked against each page's embedded Framer handover CMS data."
+}

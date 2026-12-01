@@ -359,7 +359,11 @@
       '@media(max-width:809px){.bend-lb .th{width:40px}}',
       '</style>',
       '<div class="bend-lb__top"><span><span class="bend-lb__count"></span><span class="bend-lb__caption"></span></span><button class="bend-lb__close" type="button">Close</button></div>',
-      '<div class="bend-lb__stage"><img alt="" decoding="async"></div>',
+      '<div class="bend-lb__stage">',
+      '<button class="bend-lb__nav bend-lb__nav--prev" type="button" aria-label="Previous frame">←</button>',
+      '<img alt="" decoding="async">',
+      '<button class="bend-lb__nav bend-lb__nav--next" type="button" aria-label="Next frame">→</button>',
+      '</div>',
       '<div class="bend-lb__details"><p class="bend-lb__description"></p></div>',
       '<div class="bend-lb__rail" aria-label="All frames"></div>'
     ].join('');
@@ -369,6 +373,8 @@
     var caption = box.querySelector('.bend-lb__caption');
     var description = box.querySelector('.bend-lb__description');
     var stageImage = box.querySelector('.bend-lb__stage img');
+    var prevButton = box.querySelector('.bend-lb__nav--prev');
+    var nextButton = box.querySelector('.bend-lb__nav--next');
     var closeButton = box.querySelector('.bend-lb__close');
     var rail = box.querySelector('.bend-lb__rail');
     var current = 0;
@@ -390,8 +396,9 @@
       rail.appendChild(button);
     });
 
-    function show(index) {
-      current = index;
+    var showToken = 0;
+
+    function applySource(index) {
       var source = sources[index];
       stageImage.removeAttribute('srcset');
       stageImage.removeAttribute('sizes');
@@ -399,17 +406,49 @@
       if (source.srcset) stageImage.setAttribute('srcset', source.srcset);
       if (source.sizes) stageImage.setAttribute('sizes', '100vw');
       stageImage.alt = source.alt;
+    }
+
+    function show(index) {
+      current = index;
+      var token = ++showToken;
+      var source = sources[index];
+
       count.textContent = String(index + 1).padStart(2, '0') + ' / ' + String(places.length).padStart(2, '0');
       caption.textContent = captions[index];
       description.textContent = descriptions[index];
       history.replaceState(null, '', '#photo=' + encodeURIComponent(captions[index].toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')));
       box.setAttribute('aria-label', captions[index] + ', ' + (index + 1) + ' of ' + places.length);
-      stageImage.style.animation = 'none';
-      void stageImage.offsetWidth;
-      stageImage.style.animation = '';
       Array.prototype.forEach.call(rail.children, function (button, i) {
         button.setAttribute('aria-current', i === index ? 'true' : 'false');
       });
+      Array.prototype.forEach.call(rail.children, function (button, i) {
+        if (i === index && button.scrollIntoView) {
+          button.scrollIntoView({ block: 'nearest', inline: 'center', behavior: reduce ? 'auto' : 'smooth' });
+        }
+      });
+
+      // Opening or reduced motion: swap straight away. Otherwise preload, then
+      // fade the outgoing frame out and the incoming one in so there is no
+      // white flash between photographs.
+      if (reduce || !box.classList.contains('is-open') || !stageImage.getAttribute('src')) {
+        applySource(index);
+        stageImage.classList.remove('is-loading');
+        return;
+      }
+
+      var preload = new Image();
+      preload.decoding = 'async';
+      preload.onload = preload.onerror = function () {
+        if (token !== showToken) return;
+        stageImage.classList.add('is-loading');
+        window.setTimeout(function () {
+          if (token !== showToken) return;
+          applySource(index);
+          stageImage.classList.remove('is-loading');
+        }, 160);
+      };
+      preload.src = source.src;
+      if (preload.complete && preload.naturalWidth) preload.onload();
     }
 
     function open(index) {
@@ -440,6 +479,8 @@
     });
     box.addEventListener('click', function (e) { if (e.target === box) close(); });
     closeButton.addEventListener('click', close);
+    prevButton.addEventListener('click', function () { show((current - 1 + places.length) % places.length); });
+    nextButton.addEventListener('click', function () { show((current + 1) % places.length); });
     document.addEventListener('keydown', function (e) {
       if (!box.classList.contains('is-open')) return;
       if (e.key === 'Escape') close();
@@ -479,12 +520,59 @@
   function initForm() {
     var form = document.querySelector('.contact__form');
     if (!form) return;
+    var button = form.querySelector('button[type="submit"]') || form.querySelector('button');
+    var status = form.querySelector('.contact__status');
+    var address = (form.getAttribute('action') || 'mailto:sub-shutter@gmail.com')
+      .replace(/^mailto:/i, '').split('?')[0] || 'sub-shutter@gmail.com';
+
+    function say(message, isError) {
+      if (!status) return;
+      status.textContent = message;
+      status.classList.toggle('is-error', !!isError);
+    }
+
+    function value(name) {
+      var field = form.elements[name];
+      return field && typeof field.value === 'string' ? field.value.trim() : '';
+    }
+
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (!form.reportValidity()) return;
-      var button = form.querySelector('button');
-      button.textContent = 'Sent, thank you';
-      button.disabled = true;
+      // Honeypot: real people never fill this hidden field.
+      if (value('_gotcha')) { say('Sent, thank you.', false); return; }
+
+      var name = value('name');
+      var email = value('email');
+      var message = value('message');
+      var subject = 'Project enquiry' + (name ? ' from ' + name : '');
+      var body = message + '\n\n— ' + name + (email ? '\n' + email : '');
+      var endpoint = (form.getAttribute('data-endpoint') || '').trim();
+
+      if (endpoint) {
+        if (button) { button.disabled = true; button.textContent = 'Sending…'; }
+        say('Sending your message…', false);
+        fetch(endpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
+          .then(function (response) {
+            if (!response.ok) throw new Error('HTTP ' + response.status);
+            form.reset();
+            if (button) { button.textContent = 'Sent, thank you'; }
+            say('Thank you — your message is on its way.', false);
+          })
+          .catch(function () {
+            if (button) { button.disabled = false; button.textContent = 'Send message'; }
+            say('That did not go through. Please email ' + address + ' directly.', true);
+          });
+        return;
+      }
+
+      // No form endpoint is configured, so hand the message to the visitor's
+      // email app. Nothing is lost and no third party sees the details.
+      window.location.href = 'mailto:' + address +
+        '?subject=' + encodeURIComponent(subject) +
+        '&body=' + encodeURIComponent(body);
+      if (button) button.textContent = 'Opening your email app';
+      say('Your email app should open with the message ready to send.', false);
     });
   }
 

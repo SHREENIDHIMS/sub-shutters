@@ -2,7 +2,27 @@ const fs = require('fs');
 const path = require('path');
 
 const root = __dirname;
+const SITE_URL = (process.env.SITE_URL || 'https://sub-shutters.com').replace(/\/$/, '');
 const image = n => typeof n === 'number' ? `/images/misc-m-${String(n).padStart(3, '0')}.jpg` : `/images/${n}`;
+
+function ogBlock(title, description, imagePath) {
+  const full = typeof title === 'string' ? title : '';
+  const img = SITE_URL + imagePath;
+  return [
+    '<!-- og:start -->',
+    '<meta property="og:type" content="article">',
+    '<meta property="og:site_name" content="Sub-Shutters">',
+    `<meta property="og:title" content="${full}">`,
+    `<meta property="og:description" content="${description}">`,
+    `<meta property="og:image" content="${img}">`,
+    `<meta property="og:image:alt" content="${full}">`,
+    '<meta name="twitter:card" content="summary_large_image">',
+    `<meta name="twitter:title" content="${full}">`,
+    `<meta name="twitter:description" content="${description}">`,
+    `<meta name="twitter:image" content="${img}">`,
+    '<!-- og:end -->'
+  ].join('\n');
+}
 const collections = [
   {
     slug: 'soft-animals', title: 'Soft Animals', category: 'Animals', year: '2026',
@@ -65,7 +85,7 @@ function header() {
 }
 
 function footer() {
-  return `<footer class="footer"><div class="footer__columns"><div class="footer__column"><span class="footer__strong">Sub-Shutters</span><span>Photography by Nidhi</span><span>© 2026</span></div><div class="footer__column"><span>Reach me</span><a href="mailto:sub-shutter@gmail.com">sub-shutter@gmail.com</a><span>9876543210</span></div><div class="footer__column"><span>Based in</span><span>Karnataka, India</span></div><div class="footer__column footer__column--right"><span>Social</span><a href="https://instagram.com/sub.shutter" target="_blank" rel="noopener">@sub.shutter</a></div></div><a class="footer__email" href="mailto:sub-shutter@gmail.com">sub-shutter@gmail.com</a></footer>`;
+  return `<footer class="footer"><div class="footer__columns"><div class="footer__column"><span class="footer__strong">Sub-Shutters</span><span>Photography by Nidhi</span><span>© 2026</span></div><div class="footer__column"><span>Reach me</span><a href="mailto:sub-shutter@gmail.com">sub-shutter@gmail.com</a><span>9876543210</span></div><div class="footer__column"><span>Based in</span><span>Karnataka, India</span></div><div class="footer__column footer__column--right"><span>Social</span><a href="https://instagram.com/sub.shutter" target="_blank" rel="noopener">@sub.shutter</a></div></div><a class="footer__email" href="mailto:sub-shutter@gmail.com">sub-shutter@gmail.com</a><div class="footer__fit" aria-label="sub-shutter@gmail.com"><svg viewBox="0 0 1067.84 96" role="link" tabindex="0" aria-label="sub-shutter@gmail.com"><foreignObject width="100%" height="100%" class="footer__fit-object" transform="scale(1)"><h2 class="footer__fit-text"><a href="mailto:sub-shutter@gmail.com">sub-shutter@gmail.com</a></h2></foreignObject></svg></div></footer>`;
 }
 
 function page(collection, next) {
@@ -74,10 +94,10 @@ function page(collection, next) {
     const [width, height] = jpegSize(file);
     const span = width / height > 1.25 ? 2 : 1;
     const label = `${collection.title} ${String(index + 1).padStart(2, '0')}`;
-    return `<figure class="bend-gallery__item" style="grid-column:span ${span}"><div class="bend-gallery__ph" role="button" tabindex="0" aria-label="Open ${label}" style="--frame-ratio:${width}/${height}"><img src="${image(number)}" alt="${label}" loading="${index < 2 ? 'eager' : 'lazy'}" decoding="async"></div><figcaption class="bend-gallery__cap"><span>${label}</span><span class="bend-gallery__num">${String(index + 1).padStart(2, '0')}</span></figcaption></figure>`;
+    return `<figure class="bend-gallery__item" style="grid-column:span ${span}"><div class="bend-gallery__ph" role="button" tabindex="0" aria-label="Open ${label}" style="--frame-ratio:${width}/${height}"><img src="${image(number)}" alt="${label}" width="${width}" height="${height}" loading="${index < 2 ? 'eager' : 'lazy'}" decoding="async"></div><figcaption class="bend-gallery__cap"><span>${label}</span><span class="bend-gallery__num">${String(index + 1).padStart(2, '0')}</span></figcaption></figure>`;
   }).join('\n');
   const nextCover = image(next.frames[0]);
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${collection.title} — Sub-Shutters</title><meta name="description" content="${collection.description}"><link rel="icon" href="/images/favicon.png"><link rel="apple-touch-icon" href="/images/favicon.png"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://framerusercontent.com" crossorigin><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/secondary.css"></head><body class="page page--work page--curated">${header()}<main class="page__main work"><div class="work__heading"><div class="work__eyebrow">${collection.category} <span class="work__dash">—</span> ${collection.year}</div><h1 class="display display--work">${letters(collection.title)}</h1></div><div class="work__info"><div class="work__info-row"><div class="work__meta-row"><div class="work__meta-item"><span class="work__meta-label">Year</span><span>${collection.year}</span></div><div class="work__meta-item"><span class="work__meta-label">Collection</span><span>Field archive</span></div><div class="work__meta-item"><span class="work__meta-label">Frames</span><span>${collection.frames.length}</span></div></div><p class="work__description">${collection.description}</p></div></div><div class="bend-gallery"><div class="bend-gallery__container"><div class="bend-gallery__grid">${frames}</div></div></div><a class="next-project" href="/work/${next.slug}/"><span class="next-project__title-group"><span class="next-project__title">${next.title}</span></span><span class="next-project__cover"><span class="next-project__frame"><img src="${nextCover}" alt="${next.title}" loading="lazy" decoding="async"></span><span class="next-project__caption"><span>Next collection</span><span>→</span></span></span></a></main>${footer()}<script src="/secondary.js"></script></body></html>`;
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${collection.title} — Sub-Shutters</title><meta name="description" content="${collection.description}">${ogBlock(collection.title + ' — Sub-Shutters', collection.description, image(collection.frames[0]))}<link rel="icon" href="/images/favicon.png"><link rel="apple-touch-icon" href="/images/favicon.png"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://framerusercontent.com" crossorigin><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/secondary.css"></head><body class="page page--work page--curated">${header()}<main class="page__main work"><div class="work__heading"><div class="work__eyebrow">${collection.category} <span class="work__dash">—</span> ${collection.year}</div><h1 class="display display--work">${letters(collection.title)}</h1></div><div class="work__info"><div class="work__info-row"><div class="work__meta-row"><div class="work__meta-item"><span class="work__meta-label">Year</span><span>${collection.year}</span></div><div class="work__meta-item"><span class="work__meta-label">Collection</span><span>Field archive</span></div><div class="work__meta-item"><span class="work__meta-label">Frames</span><span>${collection.frames.length}</span></div></div><p class="work__description">${collection.description}</p></div></div><div class="bend-gallery"><div class="bend-gallery__container"><div class="bend-gallery__grid">${frames}</div></div></div><a class="next-project" href="/work/${next.slug}/"><span class="next-project__title-group"><span class="next-project__title">${next.title}</span></span><span class="next-project__cover"><span class="next-project__frame"><img src="${nextCover}" alt="${next.title}" loading="lazy" decoding="async"></span><span class="next-project__caption"><span>Next collection</span><span>→</span></span></span></a></main>${footer()}<script src="/secondary.js"></script></body></html>`;
 }
 
 collections.forEach((collection, index) => {
