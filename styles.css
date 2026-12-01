@@ -96,11 +96,11 @@ html.theme-transition,
 html.theme-transition *,
 html.theme-transition *::before,
 html.theme-transition *::after {
-  transition: background-color .45s cubic-bezier(.22, 1, .36, 1),
-              color .45s cubic-bezier(.22, 1, .36, 1),
-              border-color .45s cubic-bezier(.22, 1, .36, 1),
-              fill .45s cubic-bezier(.22, 1, .36, 1),
-              stroke .45s cubic-bezier(.22, 1, .36, 1) !important;
+  transition: background-color .25s linear,
+              color .25s linear,
+              border-color .25s linear,
+              fill .25s linear,
+              stroke .25s linear !important;
 }
 
 html, body { box-sizing: border-box; margin: 0; padding: 0; }
@@ -185,9 +185,10 @@ a { color: inherit; }
 .status {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-end;
   gap: 16px;
-  place-self: start center;
+  place-self: start end;
+  order: 3;
   width: max-content;
   font-family: "Geist", "Geist Placeholder", sans-serif;
   font-size: 13px;
@@ -204,7 +205,8 @@ a { color: inherit; }
   gap: 14px;
   width: min-content;
   height: min-content;
-  place-self: start end;
+  place-self: start center;
+  order: 2;
 }
 .nav a {
   font-family: "Geist", "Geist Placeholder", sans-serif;
@@ -427,13 +429,23 @@ html:not([data-theme="dark"]) .theme-toggle__moon { color: var(--muted); opacity
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition: opacity .45s cubic-bezier(.22, 1, .36, 1), visibility 0s linear .45s;
+  clip-path: circle(0px at var(--menu-x, calc(100% - 40px)) var(--menu-y, 24px));
+  transition: clip-path .6s cubic-bezier(.22, 1, .36, 1), opacity .35s ease, visibility 0s linear .6s;
+  will-change: clip-path, opacity;
 }
 .site-menu.is-open {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
-  transition: opacity .45s cubic-bezier(.22, 1, .36, 1), visibility 0s linear 0s;
+  clip-path: circle(var(--menu-r, 150vmax) at var(--menu-x, calc(100% - 40px)) var(--menu-y, 24px));
+  transition: clip-path .7s cubic-bezier(.22, 1, .36, 1), opacity .25s ease, visibility 0s linear 0s;
+}
+.site-menu.is-closing {
+  opacity: 0;
+  visibility: visible;
+  pointer-events: none;
+  clip-path: circle(0px at var(--menu-x, calc(100% - 40px)) var(--menu-y, 24px));
+  transition: clip-path .55s cubic-bezier(.4, 0, .2, 1), opacity .35s ease .1s, visibility 0s linear .55s;
 }
 .site-menu__top {
   display: flex;
@@ -486,7 +498,45 @@ html:not([data-theme="dark"]) .theme-toggle__moon { color: var(--muted); opacity
 @media (max-width: 809.98px) {
   .header { grid-template-columns: 1fr auto; grid-auto-rows: auto; }
   .status { display: none; }
+  .nav { place-self: start end; order: 0; }
   .nav .nav__link { display: none; }
   .menu-btn { display: inline-flex; align-items: center; }
   .header-utils { gap: 12px; }
+}
+/* ---------- Theme view transition (circular reveal) ---------- */
+html.theme-vt::view-transition-old(root),
+html.theme-vt::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+html.theme-vt::view-transition-old(root) { z-index: 1; }
+html.theme-vt::view-transition-new(root) {
+  z-index: 2;
+  animation: theme-reveal .25s linear both;
+}
+@keyframes theme-reveal {
+  from { clip-path: circle(0px at var(--theme-x, 50%) var(--theme-y, 0px)); }
+  to { clip-path: circle(var(--theme-r, 150vmax) at var(--theme-x, 50%) var(--theme-y, 0px)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.theme-vt::view-transition-old(root),
+  html.theme-vt::view-transition-new(root) { animation: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-menu,
+  .site-menu.is-open,
+  .site-menu.is-closing {
+    transition: opacity .2s ease, visibility 0s linear .2s !important;
+    clip-path: none !important;
+  }
+  .site-menu.is-open { transition: opacity .2s ease, visibility 0s linear 0s !important; }
+  .site-menu__nav a { transition: color .2s ease !important; transform: none !important; }
+  .site-menu.is-open .site-menu__nav a { opacity: 1 !important; }
+}
+
+@view-transition { navigation: auto; }
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: .35s;
+  animation-timing-function: cubic-bezier(.22, 1, .36, 1);
 }

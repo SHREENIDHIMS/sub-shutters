@@ -23,8 +23,43 @@
     if (saved === 'dark' || saved === 'light') applyTheme(saved, false);
   } catch (e) {}
 
-  function toggleTheme() {
+  function toggleTheme(event) {
     var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var canVT = typeof document.startViewTransition === 'function' && !prefersReduced;
+
+    if (canVT) {
+      var x = window.innerWidth / 2;
+      var y = window.innerHeight / 2;
+      var source = event && (event.currentTarget || event.target);
+      if (source && source.getBoundingClientRect) {
+        var rect = source.getBoundingClientRect();
+        x = rect.left + rect.width / 2;
+        y = rect.top + rect.height / 2;
+      } else if (event && typeof event.clientX === 'number') {
+        x = event.clientX;
+        y = event.clientY;
+      }
+      var maxX = Math.max(x, window.innerWidth - x);
+      var maxY = Math.max(y, window.innerHeight - y);
+      var radius = Math.hypot(maxX, maxY);
+      root.style.setProperty('--theme-x', x + 'px');
+      root.style.setProperty('--theme-y', y + 'px');
+      root.style.setProperty('--theme-r', radius + 'px');
+
+      root.classList.add('theme-vt');
+      var transition = document.startViewTransition(function () {
+        applyTheme(next, true);
+      });
+      transition.finished.finally(function () {
+        root.classList.remove('theme-vt');
+        root.style.removeProperty('--theme-x');
+        root.style.removeProperty('--theme-y');
+        root.style.removeProperty('--theme-r');
+      });
+      return;
+    }
+
     root.classList.add('theme-transition');
     applyTheme(next, true);
     window.setTimeout(function () { root.classList.remove('theme-transition'); }, 500);
@@ -65,8 +100,24 @@
     if (!menu || !openBtn) return;
     var lastFocus = null;
 
+    function setOrigin(fromEl) {
+      var x = window.innerWidth - 40;
+      var y = 24;
+      if (fromEl && fromEl.getBoundingClientRect) {
+        var r = fromEl.getBoundingClientRect();
+        x = r.left + r.width / 2;
+        y = r.top + r.height / 2;
+      }
+      var maxX = Math.max(x, window.innerWidth - x);
+      var maxY = Math.max(y, window.innerHeight - y);
+      menu.style.setProperty('--menu-x', x + 'px');
+      menu.style.setProperty('--menu-y', y + 'px');
+      menu.style.setProperty('--menu-r', Math.hypot(maxX, maxY) + 'px');
+    }
+
     function open() {
       lastFocus = document.activeElement;
+      setOrigin(openBtn);
       menu.classList.add('is-open');
       menu.setAttribute('aria-hidden', 'false');
       openBtn.setAttribute('aria-expanded', 'true');
@@ -75,10 +126,19 @@
     }
     function close() {
       if (!menu.classList.contains('is-open')) return;
+      setOrigin(openBtn);
+      menu.classList.add('is-closing');
       menu.classList.remove('is-open');
       menu.setAttribute('aria-hidden', 'true');
       openBtn.setAttribute('aria-expanded', 'false');
       document.body.style.overflow = '';
+      var done = function () {
+        menu.classList.remove('is-closing');
+        menu.removeEventListener('transitionend', onEnd);
+      };
+      var onEnd = function (e) { if (e.target === menu) done(); };
+      menu.addEventListener('transitionend', onEnd);
+      window.setTimeout(done, 500);
       if (lastFocus && lastFocus.focus) lastFocus.focus();
     }
 
