@@ -555,3 +555,23 @@ html.theme-vt::view-transition-new(root) {
   animation-duration: .35s;
   animation-timing-function: cubic-bezier(.22, 1, .36, 1);
 }
+.nav__link {
+  display: inline-flex;
+  height: 1.35em;
+  overflow: hidden;
+  vertical-align: top;
+}
+.nav__link-roll {
+  display: block;
+  transition: transform .35s cubic-bezier(.22, 1, .36, 1);
+}
+.nav__link-text {
+  display: block;
+  height: 1.35em;
+  line-height: 1.35em;
+  white-space: nowrap;
+}
+.nav__link:hover .nav__link-roll,
+.nav__link:focus-visible .nav__link-roll {
+  transform: translateY(-50%);
+}

@@ -97,7 +97,7 @@ ${ogBlock(full, description, image, type)}
 
 function header(active) {
   const link = (href, label, key) =>
-    `<a class="nav__link" href="${href}"${active === key ? ' aria-current="page"' : ''}>${label}</a>`;
+    `<a class="nav__link" href="${href}"${active === key ? ' aria-current="page"' : ''}><span class="nav__link-roll"><span class="nav__link-text">${label}</span><span class="nav__link-text" aria-hidden="true">${label}</span></span></a>`;
   return `<header class="header page__header" aria-label="Primary">
   <a class="name" href="/">
     <span>Sub-Shutters</span><span class="muted">Nidhi · The Photo Gallery</span>
