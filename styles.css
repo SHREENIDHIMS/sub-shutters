@@ -420,6 +420,7 @@ html:not([data-theme="dark"]) .theme-toggle__moon { color: var(--muted); opacity
 }
 .menu-btn__roll {
   display: block;
+  align-self: flex-start;
   transition: transform .35s cubic-bezier(.22, 1, .36, 1);
 }
 .menu-btn__text {
@@ -560,9 +561,11 @@ html.theme-vt::view-transition-new(root) {
   height: 1.35em;
   overflow: hidden;
   vertical-align: top;
+  align-items: flex-start;
 }
 .nav__link-roll {
   display: block;
+  align-self: flex-start;
   transition: transform .35s cubic-bezier(.22, 1, .36, 1);
 }
 .nav__link-text {
