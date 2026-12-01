@@ -79,16 +79,16 @@ body.page {
   transition: background-color .25s cubic-bezier(.44, 0, .56, 1), color .25s cubic-bezier(.44, 0, .56, 1);
 }
 .pill:hover { color: var(--ink); }
-.pill.is-active, .pill--dark { background: var(--ink); color: #fff; }
+.pill.is-active, .pill--dark { background: var(--ink); color: var(--bg); }
 .pill--dark { padding: 10px 18px; }
-.pill--dark:hover { color: #fff; opacity: .85; }
+.pill--dark:hover { color: var(--bg); opacity: .85; }
 .pill--dark:disabled { opacity: .6; cursor: default; }
 
 /* ---------- Footer ---------- */
 
 .footer {
-  background: var(--ink);
-  color: #fff;
+  background: var(--footer-bg, var(--ink));
+  color: var(--footer-fg, #fff);
   width: 100%;
   flex: none;
   display: flex;
@@ -114,16 +114,16 @@ body.page {
   line-height: 1.35em;
 }
 .footer__column--right { align-items: flex-end; text-align: right; }
-.footer__strong { color: #fff; }
+.footer__strong { color: var(--footer-fg, #fff); }
 .footer__column a {
-  color: #fff;
+  color: var(--footer-fg, #fff);
   text-decoration: none;
   transition: color .25s cubic-bezier(.44, 0, .56, 1);
 }
-.footer__column a:hover { color: var(--grey); }
+.footer__column a:hover { color: var(--footer-muted, var(--grey)); }
 .footer__email {
   width: 100%;
-  color: #fff;
+  color: var(--footer-fg, #fff);
   text-decoration: none;
   white-space: pre;
   font-family: "Geist", "Geist Placeholder", sans-serif;
@@ -140,7 +140,7 @@ body.page {
   width: 1067.84px;
   height: 96px;
   margin: 0;
-  color: #fff;
+  color: var(--footer-fg, #fff);
   font-family: "Geist", "Geist Placeholder", sans-serif;
   font-size: 96px;
   font-weight: 500;
@@ -149,7 +149,7 @@ body.page {
   white-space: pre;
   font-feature-settings: "blwf" 1, "cv03" 1, "cv04" 1, "cv09" 1, "cv11" 1;
 }
-.footer__fit-text a { color: #fff; text-decoration: none; }
+.footer__fit-text a { color: var(--footer-fg, #fff); text-decoration: none; }
 @media (min-width: 810px) and (max-width: 1199.98px) {
   .footer { margin-top: 120px; }
   .footer__email { font-size: 64px; }

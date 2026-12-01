@@ -82,6 +82,7 @@ function head(title, description, image, type) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width">
+<script>(function(){try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 <title>${esc(full)}</title>
 <meta name="description" content="${esc(description)}">
 ${ogBlock(full, description, image, type)}
@@ -96,18 +97,42 @@ ${ogBlock(full, description, image, type)}
 
 function header(active) {
   const link = (href, label, key) =>
-    `<a href="${href}"${active === key ? ' aria-current="page"' : ''}>${label}</a>`;
+    `<a class="nav__link" href="${href}"${active === key ? ' aria-current="page"' : ''}>${label}</a>`;
   return `<header class="header page__header" aria-label="Primary">
   <a class="name" href="/">
     <span>Sub-Shutters</span><span class="muted">Nidhi · The Photo Gallery</span>
   </a>
-  <div class="status">Photography by Nidhi</div>
+  <div class="status">
+    <span class="site-clock" aria-label="Local time"><span class="site-clock__label">Local time </span><time data-clock>--:--</time></span>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false"><span class="theme-toggle__sun">Day</span><span class="theme-toggle__sep"> / </span><span class="theme-toggle__moon">Night</span></button>
+  </div>
   <nav class="nav" aria-label="Sections">
     ${link('/', 'Work', 'work')}
     ${link('/index', 'Index', 'index')}
     ${link('/about', 'About', 'about')}
+    <button class="menu-btn" type="button" data-menu-open aria-controls="site-menu" aria-expanded="false" aria-label="Open menu">Menu</button>
   </nav>
 </header>`;
+}
+
+function menuOverlay(active) {
+  const link = (href, label, key) =>
+    `<a href="${href}"${active === key ? ' aria-current="page"' : ''}>${label}</a>`;
+  return `<div class="site-menu" id="site-menu" data-site-menu aria-hidden="true">
+  <div class="site-menu__top">
+    <a class="name" href="/"><span>Sub-Shutters</span><span class="muted">Nidhi · The Photo Gallery</span></a>
+    <button class="site-menu__close" type="button" data-menu-close aria-label="Close menu">Close</button>
+  </div>
+  <nav class="site-menu__nav" aria-label="Mobile">
+    ${link('/', 'Work', 'work')}
+    ${link('/index/', 'Index', 'index')}
+    ${link('/about/', 'About', 'about')}
+  </nav>
+  <div class="site-menu__bottom">
+    <span class="site-clock" aria-label="Local time"><span class="site-clock__label">Local time </span><time data-clock>--:--</time></span>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false"><span class="theme-toggle__sun">Day</span><span class="theme-toggle__sep"> / </span><span class="theme-toggle__moon">Night</span></button>
+  </div>
+</div>`;
 }
 
 function footer() {
@@ -301,7 +326,9 @@ ${header('index')}
   ${isList ? '' : archiveSection()}
 </main>
 ${footer()}
+<script src="/site.js"></script>
 <script src="/secondary.js"></script>
+${menuOverlay('index')}
 </body>
 </html>
 `;
@@ -357,7 +384,9 @@ ${header('about')}
   </section>
 </main>
 ${footer()}
+<script src="/site.js"></script>
 <script src="/secondary.js"></script>
+${menuOverlay('about')}
 </body>
 </html>
 `;
@@ -415,7 +444,9 @@ ${header('work')}
   </a>
 </main>
 ${footer()}
+<script src="/site.js"></script>
 <script src="/secondary.js"></script>
+${menuOverlay('work')}
 </body>
 </html>
 `;

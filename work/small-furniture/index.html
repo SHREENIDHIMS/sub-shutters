@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width">
+<script>(function(){try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 <title>Small Furniture — Sub-Shutters</title>
 <meta name="description" content="Stools, side tables and one chair, each photographed alone on a painted floor. For a furniture maker&#39;s first catalogue.">
 <!-- og:start -->
@@ -31,11 +32,15 @@
   <a class="name" href="/">
     <span>Sub-Shutters</span><span class="muted">Nidhi · The Photo Gallery</span>
   </a>
-  <div class="status">Photography by Nidhi</div>
+  <div class="status">
+    <span class="site-clock" aria-label="Local time"><span class="site-clock__label">Local time </span><time data-clock>--:--</time></span>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false"><span class="theme-toggle__sun">Day</span><span class="theme-toggle__sep"> / </span><span class="theme-toggle__moon">Night</span></button>
+  </div>
   <nav class="nav" aria-label="Sections">
-    <a href="/" aria-current="page">Work</a>
-    <a href="/index">Index</a>
-    <a href="/about">About</a>
+    <a class="nav__link" href="/" aria-current="page">Work</a>
+    <a class="nav__link" href="/index">Index</a>
+    <a class="nav__link" href="/about">About</a>
+      <button class="menu-btn" type="button" data-menu-open aria-controls="site-menu" aria-expanded="false" aria-label="Open menu">Menu</button>
   </nav>
 </header>
 <main class="page__main work">
@@ -140,6 +145,22 @@
     </svg>
   </div>
 </footer>
+<script src="/site.js"></script>
 <script src="/secondary.js"></script>
+<div class="site-menu" id="site-menu" data-site-menu aria-hidden="true">
+  <div class="site-menu__top">
+    <a class="name" href="/"><span>Sub-Shutters</span><span class="muted">Nidhi · The Photo Gallery</span></a>
+    <button class="site-menu__close" type="button" data-menu-close aria-label="Close menu">Close</button>
+  </div>
+  <nav class="site-menu__nav" aria-label="Mobile">
+    <a href="/" aria-current="page">Work</a>
+    <a href="/index/">Index</a>
+    <a href="/about/">About</a>
+  </nav>
+  <div class="site-menu__bottom">
+    <span class="site-clock" aria-label="Local time"><span class="site-clock__label">Local time </span><time data-clock>--:--</time></span>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false"><span class="theme-toggle__sun">Day</span><span class="theme-toggle__sep"> / </span><span class="theme-toggle__moon">Night</span></button>
+  </div>
+</div>
 </body>
 </html>
