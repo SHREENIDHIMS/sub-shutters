@@ -415,6 +415,21 @@ html:not([data-theme="dark"]) .theme-toggle__moon { color: var(--muted); opacity
   font-weight: 500;
   letter-spacing: -0.01em;
   line-height: 1.35em;
+  height: 1.35em;
+  overflow: hidden;
+}
+.menu-btn__roll {
+  display: block;
+  transition: transform .35s cubic-bezier(.22, 1, .36, 1);
+}
+.menu-btn__text {
+  display: block;
+  height: 1.35em;
+  line-height: 1.35em;
+}
+.menu-btn:hover .menu-btn__roll,
+.menu-btn:focus-visible .menu-btn__roll {
+  transform: translateY(-50%);
 }
 
 .site-menu {

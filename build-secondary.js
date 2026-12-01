@@ -110,7 +110,7 @@ function header(active) {
     ${link('/', 'Work', 'work')}
     ${link('/index', 'Index', 'index')}
     ${link('/about', 'About', 'about')}
-    <button class="menu-btn" type="button" data-menu-open aria-controls="site-menu" aria-expanded="false" aria-label="Open menu">Menu</button>
+    <button class="menu-btn" type="button" data-menu-open aria-controls="site-menu" aria-expanded="false" aria-label="Open menu"><span class="menu-btn__roll"><span class="menu-btn__text">Menu</span><span class="menu-btn__text" aria-hidden="true">Menu</span></span></button>
   </nav>
 </header>`;
 }
