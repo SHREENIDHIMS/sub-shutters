@@ -121,7 +121,7 @@
       menu.classList.add('is-open');
       menu.setAttribute('aria-hidden', 'false');
       openBtn.setAttribute('aria-expanded', 'true');
-      document.body.style.overflow = 'hidden';
+      root.classList.add('menu-open');
       (closeBtn || menu.querySelector('a,button')).focus();
     }
     function close() {
@@ -131,14 +131,14 @@
       menu.classList.remove('is-open');
       menu.setAttribute('aria-hidden', 'true');
       openBtn.setAttribute('aria-expanded', 'false');
-      document.body.style.overflow = '';
+      root.classList.remove('menu-open');
       var done = function () {
         menu.classList.remove('is-closing');
         menu.removeEventListener('transitionend', onEnd);
       };
       var onEnd = function (e) { if (e.target === menu) done(); };
       menu.addEventListener('transitionend', onEnd);
-      window.setTimeout(done, 500);
+      window.setTimeout(done, 600);
       if (lastFocus && lastFocus.focus) lastFocus.focus();
     }
 

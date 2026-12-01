@@ -437,7 +437,9 @@ html:not([data-theme="dark"]) .theme-toggle__moon { color: var(--muted); opacity
   position: fixed;
   inset: 0;
   z-index: 1200;
-  background: var(--bg);
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   color: var(--ink);
   display: flex;
   flex-direction: column;
@@ -479,36 +481,102 @@ html:not([data-theme="dark"]) .theme-toggle__moon { color: var(--muted); opacity
   cursor: pointer;
 }
 .site-menu__close:hover { color: var(--ink); }
-.site-menu__nav {
+.site-menu__tiles {
   flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  align-items: stretch;
+  padding: 24px 0;
+  min-height: 0;
+}
+.site-menu__tile {
+  position: relative;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  gap: 8px;
-}
-.site-menu__nav a {
-  font-family: "Geist", "Geist Placeholder", sans-serif;
-  font-size: clamp(40px, 10vw, 88px);
-  font-weight: 500;
-  letter-spacing: -0.05em;
-  line-height: .95em;
-  color: var(--muted);
+  justify-content: flex-end;
+  min-height: 280px;
+  padding: 20px;
+  border-radius: 4px;
+  overflow: hidden;
   text-decoration: none;
-  transform: translateY(24px);
+  color: #f5f2eb;
+  background: #1f1d1a center/cover no-repeat;
+  transform: translateY(28px) scale(.985);
   opacity: 0;
-  transition: color .25s ease, transform .6s cubic-bezier(.22, 1, .36, 1), opacity .6s cubic-bezier(.22, 1, .36, 1);
+  transition: transform .65s cubic-bezier(.22, 1, .36, 1), opacity .5s ease, filter .35s ease;
+  isolation: isolate;
 }
-.site-menu.is-open .site-menu__nav a { transform: none; opacity: 1; }
-.site-menu.is-open .site-menu__nav a:nth-child(2) { transition-delay: .05s; }
-.site-menu.is-open .site-menu__nav a:nth-child(3) { transition-delay: .1s; }
-.site-menu.is-open .site-menu__nav a:nth-child(4) { transition-delay: .15s; }
-.site-menu__nav a:hover, .site-menu__nav a[aria-current="page"] { color: var(--ink); }
+.site-menu__tile::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,.08) 20%, rgba(0,0,0,.55) 100%);
+  z-index: -1;
+}
+.site-menu__tile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: inherit;
+  pointer-events: none;
+}
+.site-menu.is-open .site-menu__tile { transform: none; opacity: 1; }
+.site-menu.is-open .site-menu__tile:nth-child(2) { transition-delay: .06s; }
+.site-menu.is-open .site-menu__tile:nth-child(3) { transition-delay: .12s; }
+.site-menu__tile:hover,
+.site-menu__tile:focus-visible { filter: brightness(1.03); }
+.site-menu__tile:hover .site-menu__tile-title,
+.site-menu__tile:focus-visible .site-menu__tile-title { transform: translateY(-2px); }
+.site-menu__tile[aria-current="page"]::after { border-color: rgba(255,255,255,.38); }
+.site-menu__tile-kicker {
+  font-size: 12px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  opacity: .75;
+  margin-bottom: 8px;
+}
+.site-menu__tile-title {
+  font-family: "Geist", "Geist Placeholder", sans-serif;
+  font-size: clamp(32px, 5vw, 64px);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: .95;
+  transition: transform .35s cubic-bezier(.22, 1, .36, 1);
+}
+.site-menu__tile-meta {
+  margin-top: 10px;
+  font-size: 13px;
+  opacity: .72;
+}
+@media (max-width: 809.98px) {
+  .site-menu__tiles { grid-template-columns: 1fr; padding: 16px 0; gap: 10px; }
+  .site-menu__tile { min-height: 140px; padding: 16px; }
+}
 .site-menu__bottom {
   display: flex;
   flex-wrap: wrap;
   gap: 16px 24px;
   color: var(--muted);
   font-size: 13px;
+}
+
+#page {
+  transition: transform .65s cubic-bezier(.22, 1, .36, 1), filter .65s ease, border-radius .65s ease;
+  transform-origin: 50% 10%;
+}
+html.menu-open { overflow: hidden; }
+html.menu-open body { overflow: hidden; }
+html.menu-open #page {
+  transform: scale(.93) translateY(18px);
+  filter: brightness(.55);
+  border-radius: 6px;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  #page { transition: none !important; }
+  html.menu-open #page { transform: none !important; filter: brightness(.72); }
 }
 
 @media (max-width: 809.98px) {
@@ -546,8 +614,7 @@ html.theme-vt::view-transition-new(root) {
     clip-path: none !important;
   }
   .site-menu.is-open { transition: opacity .2s ease, visibility 0s linear 0s !important; }
-  .site-menu__nav a { transition: color .2s ease !important; transform: none !important; }
-  .site-menu.is-open .site-menu__nav a { opacity: 1 !important; }
+  .site-menu__tile { transition: filter .2s ease !important; transform: none !important; opacity: 1 !important; }
 }
 
 @view-transition { navigation: auto; }

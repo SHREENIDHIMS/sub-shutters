@@ -116,17 +116,17 @@ function header(active) {
 }
 
 function menuOverlay(active) {
-  const link = (href, label, key) =>
-    `<a href="${href}"${active === key ? ' aria-current="page"' : ''}>${label}</a>`;
+  const tile = (href, key, kicker, label, meta, img) =>
+    `<a class="site-menu__tile" href="${href}"${active === key ? ' aria-current="page"' : ''} style="background-image:url('${img}')"><span class="site-menu__tile-kicker">${kicker}</span><span class="site-menu__tile-title">${label}</span><span class="site-menu__tile-meta">${meta}</span></a>`;
   return `<div class="site-menu" id="site-menu" data-site-menu aria-hidden="true">
   <div class="site-menu__top">
-    <a class="name" href="/"><span>Sub-Shutters</span><span class="muted">Nidhi · The Photo Gallery</span></a>
+    <a class="name" href="/"><span>Sub-Shutters</span><span class="muted">Nidhi A� The Photo Gallery</span></a>
     <button class="site-menu__close" type="button" data-menu-close aria-label="Close menu">Close</button>
   </div>
-  <nav class="site-menu__nav" aria-label="Mobile">
-    ${link('/', 'Work', 'work')}
-    ${link('/index/', 'Index', 'index')}
-    ${link('/about/', 'About', 'about')}
+  <nav class="site-menu__tiles" aria-label="Mobile">
+    ${tile('/', 'work', '01', 'Work', 'Selected photographs', '/images/amber-horizon-tree.jpg')}
+    ${tile('/index/', 'index', '02', 'Index', 'Archive view', '/images/bare-branches-blue-sky.jpg')}
+    ${tile('/about/', 'about', '03', 'About', 'About Nidhi', '/images/adiyogi-statue-sky.jpg')}
   </nav>
   <div class="site-menu__bottom">
     <span class="site-clock" aria-label="Local time"><span class="site-clock__label">Local time </span><time data-clock>--:--</time></span>
