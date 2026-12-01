@@ -227,6 +227,20 @@
       return { grid: grid, filtered: filtered, original: original, variant: variant };
     });
 
+    if (states.length) {
+      var reference = states[0].original;
+      pills.forEach(function (pill) {
+        var filter = pill.getAttribute('data-filter');
+        var count = filter === 'all'
+          ? reference.length
+          : reference.filter(function (item) {
+              return item.card.getAttribute('data-category') === filter;
+            }).length;
+        if (!count) { pill.hidden = true; return; }
+        pill.textContent = (filter === 'all' ? 'All ' : filter + ' ') + count;
+      });
+    }
+
     function clearAnimation(card) {
       card.style.removeProperty('opacity');
       card.style.removeProperty('transform');
@@ -345,7 +359,7 @@
       '@media(max-width:809px){.bend-lb .th{width:40px}}',
       '</style>',
       '<div class="bend-lb__top"><span><span class="bend-lb__count"></span><span class="bend-lb__caption"></span></span><button class="bend-lb__close" type="button">Close</button></div>',
-      '<div class="bend-lb__stage"><img alt=""></div>',
+      '<div class="bend-lb__stage"><img alt="" decoding="async"></div>',
       '<div class="bend-lb__details"><p class="bend-lb__description"></p></div>',
       '<div class="bend-lb__rail" aria-label="All frames"></div>'
     ].join('');
@@ -402,12 +416,14 @@
       lastFocus = document.activeElement;
       show(index);
       box.classList.add('is-open');
+      document.body.classList.add('lb-open');
       closeButton.focus();
     }
 
     function close() {
       if (!box.classList.contains('is-open')) return;
       box.classList.remove('is-open');
+      document.body.classList.remove('lb-open');
       if (window.location.hash.indexOf('#photo=') === 0) history.replaceState(null, '', window.location.pathname + window.location.search);
       if (lastFocus && lastFocus.focus) lastFocus.focus();
     }
@@ -429,6 +445,17 @@
       if (e.key === 'Escape') close();
       else if (e.key === 'ArrowRight') show((current + 1) % places.length);
       else if (e.key === 'ArrowLeft') show((current - 1 + places.length) % places.length);
+      else if (e.key === 'Tab') {
+        var focusable = Array.prototype.filter.call(
+          box.querySelectorAll('button, [href], [tabindex]:not([tabindex="-1"])'),
+          function (el) { return el.offsetParent !== null; }
+        );
+        if (!focusable.length) return;
+        var first = focusable[0];
+        var last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
     });
     function openFromHash() {
       var match = window.location.hash.match(/^#photo=(.+)$/);
@@ -454,9 +481,10 @@
     if (!form) return;
     form.addEventListener('submit', function (e) {
       e.preventDefault();
+      if (!form.reportValidity()) return;
       var button = form.querySelector('button');
       button.textContent = 'Sent, thank you';
-      button.disabled = false;
+      button.disabled = true;
     });
   }
 

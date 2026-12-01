@@ -224,6 +224,7 @@
           var textures = new Map();
           return {
             kind: 'webgl',
+            canvas: canvas,
             resize: function (w, h) { gl.viewport(0, 0, w, h); },
             begin: function (w, h) {
               gl.uniform2f(uRes, w, h);
@@ -261,10 +262,18 @@
       }
     }
 
-    /* 2D fallback */
+    /* 2D fallback.
+       A canvas that has already handed out a WebGL context can never return a
+       2D context, so if shader setup failed we swap in a fresh canvas first. */
     var ctx = canvas.getContext('2d');
+    if (!ctx) {
+      var replacement = canvas.cloneNode(false);
+      if (canvas.parentNode) canvas.parentNode.replaceChild(replacement, canvas);
+      canvas = replacement;
+      ctx = canvas.getContext('2d');
+    }
     if (!ctx) return null;
-    return { kind: '2d', ctx: ctx, resize: function () {}, begin: function () {},
+    return { kind: '2d', canvas: canvas, ctx: ctx, resize: function () {}, begin: function () {},
              setSource: function () {}, card: function () {} };
   }
 
@@ -282,6 +291,7 @@
     var countEl = caption.querySelector('.caption__count');
     var renderer = createRenderer(canvas);
     if (!renderer) return;
+    canvas = renderer.canvas || canvas;
 
     var images = ITEMS.map(function (item) {
       var im = new Image();
@@ -513,6 +523,16 @@
       e.preventDefault();
       target -= e.deltaX * CFG.scrollSpeed;
     }, { passive: false });
+
+    window.addEventListener('keydown', function (e) {
+      if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return;
+      var el = e.target || {};
+      var tag = (el.tagName || '').toLowerCase();
+      if (tag === 'input' || tag === 'textarea' || tag === 'select' || el.isContentEditable) return;
+      if (e.key === 'ArrowLeft') { target += makeGeom().step; e.preventDefault(); }
+      else if (e.key === 'ArrowRight') { target -= makeGeom().step; e.preventDefault(); }
+      else if (e.key === 'Home') { target = 0; e.preventDefault(); }
+    });
 
     stage.addEventListener('pointerdown', function (e) {
       if (e.button !== 0) return;

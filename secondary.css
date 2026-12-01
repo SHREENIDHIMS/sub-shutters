@@ -558,6 +558,8 @@ body.page {
 
 /* ---------- Lightbox ---------- */
 
+body.lb-open { overflow: hidden; }
+
 .bend-lb {
   position: fixed;
   inset: 0;
