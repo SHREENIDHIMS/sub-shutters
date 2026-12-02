@@ -454,6 +454,7 @@ body.page {
   .about__title { padding: 96px 12px 64px; }
   .about__body { display: flex; flex-direction: column; gap: 48px; padding: 0 12px; }
   .about__info, .about__portrait { align-self: unset; width: 100%; }
+  .about__portrait { width: min(100%, 620px); align-self: center; }
   .about__statement { font-size: 20px; }
   .contact__title { font-size: 20px; }
 }
@@ -461,6 +462,7 @@ body.page {
   .about__title { padding: 64px 12px 40px; }
   .about__body { display: flex; flex-direction: column; gap: 40px; padding: 0 12px; }
   .about__info, .about__portrait { align-self: unset; width: 100%; }
+  .about__portrait { width: min(100%, 620px); align-self: center; }
   .about__statement, .contact__title { font-size: 18px; }
   .contact { padding: 160px 12px 0; }
 }
