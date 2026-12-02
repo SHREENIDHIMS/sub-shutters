@@ -142,14 +142,66 @@
       if (lastFocus && lastFocus.focus) lastFocus.focus();
     }
 
+    function canMorph(e) {
+      if (e && (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || (typeof e.button === 'number' && e.button !== 0))) return false;
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
+      return ('onpagereveal' in window) && typeof document.startViewTransition === 'function' &&
+        window.CSS && CSS.supports && CSS.supports('view-transition-name: page-morph');
+    }
+
     openBtn.addEventListener('click', function () {
       menu.classList.contains('is-open') ? close() : open();
     });
     if (closeBtn) closeBtn.addEventListener('click', close);
     menu.addEventListener('click', function (e) { if (e.target === menu) close(); });
-    menu.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', close); });
+    menu.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        if (!canMorph(e)) { close(); return; }
+        var target = a.getAttribute('target');
+        if (target && target !== '_self') { close(); return; }
+        var saved = false;
+        try {
+          sessionStorage.setItem('menu-morph', String(Date.now()));
+          saved = true;
+        } catch (err) {}
+        if (!saved) { close(); return; }
+        root.classList.remove('morph-in');
+        a.style.viewTransitionName = 'page-morph';
+        root.classList.add('is-morphing');
+        // Keep the menu open so the selected tile is included in the outgoing snapshot.
+      });
+    });
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') close();
+    });
+  }
+
+  function initMorph() {
+    if (!('onpagereveal' in window)) return;
+
+    function recentMorph() {
+      var stamp = 0;
+      try {
+        stamp = parseInt(sessionStorage.getItem('menu-morph') || '0', 10);
+      } catch (e) {}
+      return stamp && Date.now() - stamp < 4000 ? stamp : 0;
+    }
+
+    window.addEventListener('pageswap', function (e) {
+      if (!recentMorph()) return;
+      root.classList.add('is-morphing');
+      var done = function () { root.classList.remove('is-morphing'); };
+      if (e.viewTransition && e.viewTransition.finished) e.viewTransition.finished.finally(done);
+    });
+
+    window.addEventListener('pagereveal', function (e) {
+      var stamp = recentMorph();
+      try { sessionStorage.removeItem('menu-morph'); } catch (err) {}
+      if (!stamp) return;
+      root.classList.add('morph-in');
+      var done = function () { root.classList.remove('morph-in'); };
+      if (e.viewTransition && e.viewTransition.finished) e.viewTransition.finished.finally(done);
+      else window.setTimeout(done, 1200);
     });
   }
 
@@ -157,6 +209,7 @@
     initThemeToggles();
     initClock();
     initMenu();
+    initMorph();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

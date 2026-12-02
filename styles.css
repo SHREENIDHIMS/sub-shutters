@@ -562,21 +562,24 @@ html:not([data-theme="dark"]) .theme-toggle__moon { color: var(--muted); opacity
   font-size: 13px;
 }
 
-#page {
+.root,
+.page-frame {
   transition: transform .65s cubic-bezier(.22, 1, .36, 1), filter .65s ease, border-radius .65s ease;
   transform-origin: 50% 10%;
 }
 html.menu-open { overflow: hidden; }
 html.menu-open body { overflow: hidden; }
-html.menu-open #page {
+html.menu-open .root,
+html.menu-open .page-frame {
   transform: scale(.93) translateY(18px);
   filter: brightness(.55);
   border-radius: 6px;
   pointer-events: none;
 }
 @media (prefers-reduced-motion: reduce) {
-  #page { transition: none !important; }
-  html.menu-open #page { transform: none !important; filter: brightness(.72); }
+  .root, .page-frame { transition: none !important; }
+  html.menu-open .root,
+  html.menu-open .page-frame { transform: none !important; filter: brightness(.72); }
 }
 
 @media (max-width: 809.98px) {
@@ -635,6 +638,41 @@ html.theme-vt::view-transition-new(root) {
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-old(root),
   ::view-transition-new(root) { animation-duration: .01s !important; transform: none !important; }
+}
+
+/* Menu tile -> destination page morph */
+html.morph-in .root,
+html.morph-in .page-frame {
+  view-transition-name: page-morph;
+}
+::view-transition-group(page-morph) {
+  animation-duration: .68s;
+  animation-timing-function: cubic-bezier(.22, 1, .36, 1);
+}
+::view-transition-old(page-morph),
+::view-transition-new(page-morph) {
+  height: 100%;
+  object-fit: cover;
+  mix-blend-mode: normal;
+}
+html.is-morphing::view-transition-old(root),
+html.morph-in::view-transition-old(root) {
+  animation: menu-tile-out .45s cubic-bezier(.4, 0, 1, 1) both;
+}
+html.morph-in::view-transition-new(root) {
+  animation: page-veil-in .4s ease both;
+}
+@keyframes menu-tile-out {
+  to { opacity: 0; transform: translateX(-14%) scale(.985); }
+}
+@keyframes page-veil-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.is-morphing::view-transition-old(root),
+  html.morph-in::view-transition-old(root),
+  html.morph-in::view-transition-new(root) { animation: none !important; }
 }
 .nav__link {
   display: inline-flex;

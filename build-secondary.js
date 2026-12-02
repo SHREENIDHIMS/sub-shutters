@@ -309,6 +309,7 @@ function indexPage(view) {
   const copy = `${TOTAL} projects since 2022, newest first.`;
   return `${head(isList ? 'Index — List' : 'Index', 'Every project by Sub-Shutters, still life, animals, architecture and landscape, filterable by category.')}
 <body class="page page--index">
+<div class="page-frame">
 ${header('index')}
 <main class="page__main">
   <section class="index-hero">
@@ -328,6 +329,7 @@ ${header('index')}
 ${footer()}
 <script src="/site.js"></script>
 <script src="/secondary.js"></script>
+</div>
 ${menuOverlay('index')}
 </body>
 </html>
@@ -360,6 +362,7 @@ function aboutPage() {
   ];
   return `${head('About', 'About Sub-Shutters, Photography by Nidhi, based in Karnataka: practice, commissions, exhibitions and contact.', SITE_URL + '/images/adiyogi-statue-bw.jpg')}
 <body class="page page--about">
+<div class="page-frame">
 ${header('about')}
 <main class="page__main about">
   <div class="about__title"><h1 class="display">${letters('About')}</h1></div>
@@ -386,6 +389,7 @@ ${header('about')}
 ${footer()}
 <script src="/site.js"></script>
 <script src="/secondary.js"></script>
+</div>
 ${menuOverlay('about')}
 </body>
 </html>
@@ -418,6 +422,7 @@ function workPage(p) {
   ).join('\n    ');
   return `${head(p.title, p.description, SITE_URL + '/images/' + esc(p.cover))}
 <body class="page page--work">
+<div class="page-frame">
 ${header('work')}
 <main class="page__main work">
   <div class="work__heading">
@@ -446,6 +451,7 @@ ${header('work')}
 ${footer()}
 <script src="/site.js"></script>
 <script src="/secondary.js"></script>
+</div>
 ${menuOverlay('work')}
 </body>
 </html>
