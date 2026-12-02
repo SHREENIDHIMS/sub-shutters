@@ -1,0 +1,11 @@
+# Build-time only — not needed by the static site at runtime
+data/
+build-secondary.js
+build-seo.js
+curate-misc.js
+sync-index.js
+
+# Local / generated
+dist/
+node_modules/
+.git/
