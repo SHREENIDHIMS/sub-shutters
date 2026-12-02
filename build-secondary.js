@@ -98,7 +98,7 @@ ${ogBlock(full, description, image, type)}
 function header(active) {
   return `<header class="header page__header" aria-label="Primary">
   <a class="name" href="/">
-    <span>Sub-Shutters</span><span class="muted">Nidhi · The Photo Gallery</span>
+    <span>Sub-Shutters</span>
   </a>
   <div class="status">
     <span class="site-clock" aria-label="Local time"><span class="site-clock__label">Local time </span><time data-clock>--:--</time></span>
@@ -115,13 +115,13 @@ function menuOverlay(active) {
     `<a class="site-menu__tile" href="${href}"${active === key ? ' aria-current="page"' : ''} style="background-image:url('${img}')"><span class="site-menu__tile-kicker">${kicker}</span><span class="site-menu__tile-title">${label}</span><span class="site-menu__tile-meta">${meta}</span></a>`;
   return `<div class="site-menu" id="site-menu" data-site-menu aria-hidden="true">
   <div class="site-menu__top">
-    <a class="name" href="/"><span>Sub-Shutters</span><span class="muted">Nidhi A� The Photo Gallery</span></a>
+    <a class="name" href="/"><span>Sub-Shutters</span></a>
     <button class="site-menu__close" type="button" data-menu-close aria-label="Close menu">Close</button>
   </div>
   <nav class="site-menu__tiles" aria-label="Mobile">
     ${tile('/', 'work', '01', 'Work', 'Selected photographs', '/images/amber-horizon-tree.jpg')}
     ${tile('/index/', 'index', '02', 'Index', 'Archive view', '/images/bare-branches-blue-sky.jpg')}
-    ${tile('/about/', 'about', '03', 'About', 'About Nidhi', '/images/adiyogi-statue-sky.jpg')}
+    ${tile('/about/', 'about', '03', 'About', 'About Sub-Shutters', '/images/adiyogi-statue-sky.jpg')}
   </nav>
   <div class="site-menu__bottom">
     <span class="site-clock" aria-label="Local time"><span class="site-clock__label">Local time </span><time data-clock>--:--</time></span>
@@ -135,7 +135,7 @@ function footer() {
   <div class="footer__columns">
     <div class="footer__column">
       <span class="footer__strong">Sub-Shutters</span>
-      <span>Photography by Nidhi</span>
+      <span>Photography by Sub-Shutters</span>
       <span>© 2026</span>
     </div>
     <div class="footer__column">
@@ -355,7 +355,7 @@ function aboutPage() {
     ['Reach me', ['<a href="mailto:sub-shutter@gmail.com">sub-shutter@gmail.com</a>', '<a href="tel:+919876543210">9876543210</a>']],
     ['Social', ['<a href="https://instagram.com/sub.shutter" target="_blank" rel="noopener">@sub.shutter</a>']]
   ];
-  return `${head('About', 'About Sub-Shutters, Photography by Nidhi, based in Karnataka: practice, commissions, exhibitions and contact.', SITE_URL + '/images/adiyogi-statue-bw.jpg')}
+  return `${head('About', 'About Sub-Shutters, a photography practice based in Karnataka: practice, commissions, exhibitions and contact.', SITE_URL + '/images/adiyogi-statue-bw.jpg')}
 <body class="page page--about">
 <div class="page-frame">
 ${header('about')}
