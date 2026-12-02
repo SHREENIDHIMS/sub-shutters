@@ -96,8 +96,6 @@ ${ogBlock(full, description, image, type)}
 }
 
 function header(active) {
-  const link = (href, label, key) =>
-    `<a class="nav__link" href="${href}"${active === key ? ' aria-current="page"' : ''}><span class="nav__link-roll"><span class="nav__link-text">${label}</span><span class="nav__link-text" aria-hidden="true">${label}</span></span></a>`;
   return `<header class="header page__header" aria-label="Primary">
   <a class="name" href="/">
     <span>Sub-Shutters</span><span class="muted">Nidhi · The Photo Gallery</span>
@@ -107,9 +105,6 @@ function header(active) {
     <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false"><span class="theme-toggle__sun">Day</span><span class="theme-toggle__sep"> / </span><span class="theme-toggle__moon">Night</span></button>
   </div>
   <nav class="nav" aria-label="Sections">
-    ${link('/', 'Work', 'work')}
-    ${link('/index', 'Index', 'index')}
-    ${link('/about', 'About', 'about')}
     <button class="menu-btn" type="button" data-menu-open aria-controls="site-menu" aria-expanded="false" aria-label="Open menu"><span class="menu-btn__roll"><span class="menu-btn__text">Menu</span><span class="menu-btn__text" aria-hidden="true">Menu</span></span></button>
   </nav>
 </header>`;
