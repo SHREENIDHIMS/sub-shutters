@@ -401,7 +401,8 @@ html:not([data-theme="dark"]) .theme-toggle__moon { color: var(--muted); opacity
 }
 
 .menu-btn {
-  display: none;
+  display: inline-flex;
+  align-items: center;
   appearance: none;
   border: 0;
   background: none;
